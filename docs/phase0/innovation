@@ -1,7 +1,9 @@
 Innovation plan — Oracle APEX ROSTS Console
-Option chosen: user interface / interactive application and analytics dashboard. Tool: Oracle APEX, connected to the project's own Oracle pluggable database (ROSTS_PDB), APEX installed in the same database (no separate application server).
+Option chosen: user interface / interactive application and analytics dashboard. 
+Tool: Oracle APEX, connected to the project's own Oracle pluggable database (ROSTS_PDB), APEX installed in the same database (no separate application server).
 
-Status: planned in Phase 0. No APEX application has been built or connected yet. Phase VII must add setup instructions, screenshots and a live demonstration against the actual project database.
+Status: planned in Phase 0. No APEX application has been built or connected yet. 
+Phase VII must add setup instructions, screenshots and a live demonstration against the actual project database.
 
 Why this option
 The rules live in PL/SQL, so the interface can be replaced without touching correctness. APEX gives the two screens a restaurant actually needs — order entry and a manager dashboard — with no per-terminal licence, no compiled client and no separate web server, which matters for a business with fewer than four staff (NISR, 2024). It also exposes the database layer the commercial POS hides: a marker can see the procedure a button calls, the trigger that fired and the audit row it wrote.
