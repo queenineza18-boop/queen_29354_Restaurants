@@ -1,6 +1,3 @@
-Dataset card — Restaurant Order and Sales Tracking System (ROSTS)
-Student: Queen Ineza · Student ID: 29354 Course: INSY 8311 – Database Development with PL/SQL · Instructor: Eric Maniraguha Institution: Adventist University of Central Africa · Academic year: 2026–2027, Semester I Phase II deliverable: data/dataset_card.md
-
 1. Identity
 Field	Value
 Title	Anonymous Transactional Dataset (Version 2)
@@ -16,6 +13,7 @@ Period covered by this extract	Trading days 2025-01-02 to 2025-01-07 (six days; 
 Date collected	Transactions recorded by the shop's point-of-sale between 2 and 7 January 2025; downloaded from Mendeley Data in November 2026 as version 2 of the deposit
 Producer of the data	A food-and-beverage micro/small enterprise operating three outlets in Indonesia, exported from its own POS system and anonymised by the dataset authors before publication
 Currency	Indonesian rupiah (IDR). The amounts are plain integers and decimals, not RWF.
+
 2. What one record represents
 One row is one receipt, not one product sold. A row records a single completed sale at a single outlet at a single timestamp: the receipt number the POS printed, the trading day and time, the net amount before tax, the 11 % tax, the amount actually paid, the payment method, whether a loyalty card was used, and the name(s) of the items on that receipt written into one cell, separated by a comma.
 
@@ -39,6 +37,7 @@ Trading day	Receipts	TotalAmount
 2025-01-06 (Mon)	82	1,885,000
 2025-01-07 (Tue)	96	2,472,000
 Total	550	13,542,000
+
 4. Columns as stored
 pos_shop001_YYYY-MM-DD.csv — 11 columns, 550 rows:
 
