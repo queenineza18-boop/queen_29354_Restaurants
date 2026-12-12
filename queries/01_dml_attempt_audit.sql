@@ -1,14 +1,16 @@
--- =====================================================
--- File: 01_dml_attempt_audit.sql
--- Student Name: Queen Ineza
--- Student ID: 29354
--- Group: C
--- Project: Restaurant Order and Sales Tracking System (ROSTS)
--- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
--- Phase VI: Triggers, Auditing, Security and Tracing
--- Description: Audit queries on DML_ATTEMPT_LOG for the Phase VI rule.
--- Run as: QUEEN_ADMIN connected to the PDB
--- =====================================================
+
+
+ Student Name: Queen Ineza
+ Student ID: 29354
+ Group: C
+Project: Restaurant Order and Sales Tracking System (ROSTS)
+PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+ Phase VI: Triggers, Auditing, Security and Tracing
+ Description: Audit queries on DML_ATTEMPT_LOG for the Phase VI rule
+ Run as: QUEEN_ADMIN connected to the PDB
+ File: 01_dml_attempt_audit.sql
+
+   
 SET ECHO ON
 SET LINESIZE 200
 SET PAGESIZE 100
