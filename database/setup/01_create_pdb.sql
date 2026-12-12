@@ -33,8 +33,9 @@ PROMPT PDB files  : &pdb_dir
 
 -- The PDB's built-in local admin (required by CREATE PLUGGABLE DATABASE).
 -- The project admin QUEEN_ADMIN is created separately in 02_create_user.sql.
+ACCEPT pdbadmin_pw CHAR PROMPT 'Choose a password for QUEEN_PDBADMIN: ' HIDE
 CREATE PLUGGABLE DATABASE c_29354_queen_restaurant_db
-  ADMIN USER queen_pdbadmin IDENTIFIED BY queen
+  ADMIN USER queen_pdbadmin IDENTIFIED BY "&pdbadmin_pw"
   FILE_NAME_CONVERT = ('&seed_dir', '&pdb_dir');
 
 ALTER PLUGGABLE DATABASE c_29354_queen_restaurant_db OPEN;

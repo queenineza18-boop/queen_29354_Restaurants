@@ -66,9 +66,10 @@ Full description and quality counts: [data/dataset_card.md](data/dataset_card.md
 
 ## 4. Business process (Phase I)
 
-- Process modelled: _to be completed by the student_
-- Modelling tool: _draw.io / Lucidchart / Canva_
-- Published diagram link: _to be added_
+- Process modelled: Restaurant Order and Sales Tracking System (BPMN swimlanes: Customer, Waiter, Kitchen Staff, Cashier)
+- Modelling tool: draw.io
+- Published diagram link: https://drive.google.com/file/d/1u5NxWtJLkALkz_7u6xKMhuSlJt_xlZSJ/view?usp=drive_link
+- Diagram (PDF): [docs/business_process/business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf)  |  Editable source: [business_process_diagram.drawio](docs/business_process/business_process_diagram.drawio)
 - Explanation: [docs/business_process/](docs/business_process/)
 
 ## 5. Database design (Phase II and IV)
