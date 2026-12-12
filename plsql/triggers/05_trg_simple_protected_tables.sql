@@ -1,15 +1,16 @@
--- =====================================================================
--- File        : plsql/triggers/05_trg_simple_protected_tables.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : Simple BEFORE statement-level triggers on ORDERS, PAYMENT and
---               MENU_ITEM. Statement level = one check and one log row per
---               DML statement, whatever the number of rows.
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 05_trg_simple_protected_tables.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: Simple BEFORE statement-level triggers on ORDERS, PAYMENT and
+--              MENU_ITEM. Statement level = one check and one log row per
+--              DML statement, whatever the number of rows.
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
 

@@ -1,18 +1,19 @@
--- =====================================================================
--- File        : plsql/triggers/08_sql_injection_demo.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : SQL injection demonstration on a menu-item lookup:
---                 FN_FIND_MENU_ITEM_UNSAFE - concatenates user input into
---                   dynamic SQL (vulnerable, kept only for the demo).
---                 FN_FIND_MENU_ITEM_SAFE   - bind variable for the value,
---                   whitelist + DBMS_ASSERT.SIMPLE_SQL_NAME for the
---                   column name (identifiers cannot be bound).
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 08_sql_injection_demo.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: SQL injection demonstration on a menu-item lookup:
+--              FN_FIND_MENU_ITEM_UNSAFE - concatenates user input into
+--              dynamic SQL (vulnerable, kept only for the demo).
+--              FN_FIND_MENU_ITEM_SAFE   - bind variable for the value,
+--              whitelist + DBMS_ASSERT.SIMPLE_SQL_NAME for the
+--              column name (identifiers cannot be bound).
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

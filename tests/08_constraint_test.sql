@@ -1,15 +1,16 @@
--- =====================================================================
--- File        : tests/08_constraint_test.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Proves every constraint type works: each statement below
---               is EXPECTED TO FAIL, and the Oracle error printed under it
---               is the evidence for the screenshot. Nothing is committed.
--- Run after   : database/dml/07_load_tables.sql
--- =====================================================================
+-- =====================================================
+-- File: 08_constraint_test.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Proves every constraint type works: each statement below
+--              is EXPECTED TO FAIL, and the Oracle error printed under it
+--              is the evidence for the screenshot. Nothing is committed.
+-- Run after: database/dml/07_load_tables.sql
+-- =====================================================
 SET ECHO ON
 SET FEEDBACK ON
 WHENEVER SQLERROR CONTINUE

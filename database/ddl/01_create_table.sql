@@ -1,17 +1,18 @@
--- =====================================================================
--- File        : database/ddl/01_create_table.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Creates the 15 tables of docs/design/data_dictionary.md
---               (section 6) in the project data tablespace, parents
---               before children. PK, NOT NULL, UNIQUE, CHECK and DEFAULT
---               are declared here with names; foreign keys are added in
---               02_constraints.sql once every parent exists.
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 01_create_table.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Creates the 15 tables of docs/design/data_dictionary.md
+--              (section 6) in the project data tablespace, parents
+--              before children. PK, NOT NULL, UNIQUE, CHECK and DEFAULT
+--              are declared here with names; foreign keys are added in
+--              02_constraints.sql once every parent exists.
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

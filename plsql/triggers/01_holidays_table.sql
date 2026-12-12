@@ -1,16 +1,17 @@
--- =====================================================================
--- File        : plsql/triggers/01_holidays_table.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : Creates HOLIDAYS (Rwanda public holidays 2026-2027) and
---               DML_ATTEMPT_LOG (every allowed / denied DML attempt on
---               the protected tables). AUDIT_LOG from Phase IV is left
---               unchanged: it has no ALLOWED/DENIED result column.
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 01_holidays_table.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: Creates HOLIDAYS (Rwanda public holidays 2026-2027) and
+--              DML_ATTEMPT_LOG (every allowed / denied DML attempt on
+--              the protected tables). AUDIT_LOG from Phase IV is left
+--              unchanged: it has no ALLOWED/DENIED result column.
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

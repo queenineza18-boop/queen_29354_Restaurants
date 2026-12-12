@@ -1,15 +1,16 @@
--- =====================================================================
--- File        : tests/09_cascade_tests.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Demonstrates the three delete rules on real rows with
---               counts before and after: ON DELETE CASCADE, ON DELETE
---               SET NULL and NO ACTION. Everything is rolled back.
--- Run after   : database/dml/07_load_tables.sql
--- =====================================================================
+-- =====================================================
+-- File: 09_cascade_tests.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Demonstrates the three delete rules on real rows with
+--              counts before and after: ON DELETE CASCADE, ON DELETE
+--              SET NULL and NO ACTION. Everything is rolled back.
+-- Run after: database/dml/07_load_tables.sql
+-- =====================================================
 SET ECHO ON
 SET FEEDBACK ON
 WHENEVER SQLERROR CONTINUE

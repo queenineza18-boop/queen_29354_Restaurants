@@ -1,18 +1,19 @@
-# =====================================================================
-# File        : innovation/app.py
-# Student     : Queen Ineza            Student ID : 29354
-# Group       : C
-# Project     : Restaurant Order and Sales Tracking System (ROSTS)
-# PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
-# Phase       : VII - Innovation
-# Purpose     : A small Streamlit app on the live Oracle PDB with three
-#               pages: a sales dashboard, a cashier screen that records an
-#               order by CALLING the PL/SQL procedures (business rules stay
-#               in the database), and a security monitor on the Phase VI
-#               DML attempt log. No password is stored in this file: the
-#               connection comes from environment variables.
-# Run         : see innovation/README.md
-# =====================================================================
+# =====================================================
+# File: app.py
+# Student Name: Queen Ineza
+# Student ID: 29354
+# Group: C
+# Project: Restaurant Order and Sales Tracking System (ROSTS)
+# PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+# Phase VII: Innovation
+# Description: A small Streamlit app on the live Oracle PDB with three
+#              pages: a sales dashboard, a cashier screen that records an
+#              order by CALLING the PL/SQL procedures (business rules stay
+#              in the database), and a security monitor on the Phase VI
+#              DML attempt log. No password is stored in this file: the
+#              connection comes from environment variables.
+# Run: see innovation/README.md
+# =====================================================
 import os
 
 import oracledb

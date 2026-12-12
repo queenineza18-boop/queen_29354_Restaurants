@@ -1,15 +1,16 @@
--- =====================================================================
--- File        : tests/10_validation.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Proves the load is complete and correct: staging vs table
---               counts, no orphans, the Phase II figures recomputed from
---               the tables, and every constraint ENABLED / VALIDATED.
--- Run after   : database/dml/07_load_tables.sql
--- =====================================================================
+-- =====================================================
+-- File: 10_validation.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Proves the load is complete and correct: staging vs table
+--              counts, no orphans, the Phase II figures recomputed from
+--              the tables, and every constraint ENABLED / VALIDATED.
+-- Run after: database/dml/07_load_tables.sql
+-- =====================================================
 SET ECHO ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
 SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb, USER, SYSTIMESTAMP FROM dual;

@@ -1,13 +1,14 @@
--- =====================================================================
--- File        : database/ddl/04_view.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : The six views of docs/design/data_dictionary.md section 10.
--- Run after   : 03_index.sql
--- =====================================================================
+-- =====================================================
+-- File: 04_view.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: The six views of docs/design/data_dictionary.md section 10.
+-- Run after: 03_index.sql
+-- =====================================================
 SET ECHO ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
 

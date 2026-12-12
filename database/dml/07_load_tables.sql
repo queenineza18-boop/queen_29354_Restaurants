@@ -1,18 +1,19 @@
--- =====================================================================
--- File        : database/dml/07_load_tables.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Step 3 of 3. Loads the 15 tables, parents before children,
---               from the cleaned staging tables (REAL rows) and from
---               clearly labelled sample rows where the source has no data
---               (DERIVED: staff, ingredients, recipes, promotion).
---               All of it is one transaction: if any insert fails,
---               everything is rolled back and nothing is half-loaded.
--- Run after   : 06_clean.sql (with zero unmatched items)
--- =====================================================================
+-- =====================================================
+-- File: 07_load_tables.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Step 3 of 3. Loads the 15 tables, parents before children,
+--              from the cleaned staging tables (REAL rows) and from
+--              clearly labelled sample rows where the source has no data
+--              (DERIVED: staff, ingredients, recipes, promotion).
+--              All of it is one transaction: if any insert fails,
+--              everything is rolled back and nothing is half-loaded.
+-- Run after: 06_clean.sql (with zero unmatched items)
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 WHENEVER SQLERROR EXIT ROLLBACK

@@ -1,18 +1,19 @@
--- =====================================================================
--- File        : database/dml/05_staging_load.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Step 1 of 3 of the load. Reads the untouched raw files in
---               data/raw/ through two external tables and copies them,
---               still as text, into staging tables. Nothing is cleaned
---               here; the raw files are never edited.
--- Run after   : database/ddl/04_view.sql
--- Input       : &raw_dir = full path of the repo's data\raw folder on the
---               database machine, e.g. C:\Users\<you>\Qn\repo\data\raw
--- =====================================================================
+-- =====================================================
+-- File: 05_staging_load.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Step 1 of 3 of the load. Reads the untouched raw files in
+--              data/raw/ through two external tables and copies them,
+--              still as text, into staging tables. Nothing is cleaned
+--              here; the raw files are never edited.
+-- Run after: database/ddl/04_view.sql
+-- Input: &raw_dir = full path of the repo's data\raw folder on the
+--        database machine, e.g. C:\Users\<you>\Qn\repo\data\raw
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

@@ -1,14 +1,15 @@
--- =====================================================================
--- File        : database/setup/05_verify.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB
--- Phase       : III - Database (PDB) Creation
--- Purpose     : Task 6. Own queries that prove every Phase III item.
---               Output is spooled to screenshots/phase3/05_verify_output.txt
--- Run as      : sqlplus / as sysdba   (from the repository folder)
--- =====================================================================
+-- =====================================================
+-- File: 05_verify.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB
+-- Phase III: Database (PDB) Creation
+-- Description: Task 6. Own queries that prove every Phase III item.
+--              Output is spooled to screenshots/phase3/05_verify_output.txt
+-- Run as: sqlplus / as sysdba   (from the repository folder)
+-- =====================================================
 SET ECHO ON
 SET LINESIZE 200
 SET PAGESIZE 100

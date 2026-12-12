@@ -1,17 +1,18 @@
--- =====================================================================
--- File        : database/setup/02_create_user.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB
--- Phase       : III - Database (PDB) Creation
--- Purpose     : Task 2. Creates the PDB admin user QUEEN_ADMIN with the
---               password "queen" (lab-only convention from the brief; never
---               use a weak password on a real system) and grants DBA.
---               Default/temporary tablespaces and quotas are set in
---               03_tablespaces.sql once the tablespaces exist.
--- Run as      : sqlplus / as sysdba   (after 01_create_pdb.sql)
--- =====================================================================
+-- =====================================================
+-- File: 02_create_user.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB
+-- Phase III: Database (PDB) Creation
+-- Description: Task 2. Creates the PDB admin user QUEEN_ADMIN with the
+--              password "queen" (lab-only convention from the brief; never
+--              use a weak password on a real system) and grants DBA.
+--              Default/temporary tablespaces and quotas are set in
+--              03_tablespaces.sql once the tablespaces exist.
+-- Run as: sqlplus / as sysdba   (after 01_create_pdb.sql)
+-- =====================================================
 SET ECHO ON
 WHENEVER SQLERROR EXIT
 

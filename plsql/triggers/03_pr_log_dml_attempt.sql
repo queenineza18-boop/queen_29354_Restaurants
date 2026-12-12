@@ -1,15 +1,16 @@
--- =====================================================================
--- File        : plsql/triggers/03_pr_log_dml_attempt.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : PR_LOG_DML_ATTEMPT writes one DML_ATTEMPT_LOG row in an
---               AUTONOMOUS TRANSACTION, so a DENIED attempt stays logged
---               even though the trigger's error rolls the DML back.
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 03_pr_log_dml_attempt.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: PR_LOG_DML_ATTEMPT writes one DML_ATTEMPT_LOG row in an
+--              AUTONOMOUS TRANSACTION, so a DENIED attempt stays logged
+--              even though the trigger's error rolls the DML back.
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
 

@@ -1,15 +1,16 @@
--- =====================================================================
--- File        : tests/phase6/05_test_sql_injection.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : SQL injection: the attack string returns every menu item
---               through the UNSAFE function and 0 rows through the SAFE
---               one; an injected column name is rejected by DBMS_ASSERT.
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 05_test_sql_injection.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: SQL injection: the attack string returns every menu item
+--              through the UNSAFE function and 0 rows through the SAFE
+--              one; an injected column name is rejected by DBMS_ASSERT.
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

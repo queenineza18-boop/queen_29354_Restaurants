@@ -1,15 +1,16 @@
--- =====================================================================
--- File        : tests/phase6/01_test_weekday_denied.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : Weekday (Wed 16-Dec-2026): INSERT, UPDATE and DELETE on all
---               four protected tables are denied with -20501, and every
---               attempt is logged as DENIED with the user name. Ends in ROLLBACK.
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 01_test_weekday_denied.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: Weekday (Wed 16-Dec-2026): INSERT, UPDATE and DELETE on all
+--              four protected tables are denied with -20501, and every
+--              attempt is logged as DENIED with the user name. Ends in ROLLBACK.
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

@@ -1,17 +1,18 @@
--- =====================================================================
--- File        : database/dml/06_clean.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Step 2 of 3. Applies the Phase II cleaning checklist:
---               trim, strip CR, convert text to NUMBER / TIMESTAMP,
---               normalise payment codes, split the Items cell into one
---               row per item and match each item to the catalogue.
---               Every step writes its row count to STG_CLEAN_LOG.
--- Run after   : 05_staging_load.sql
--- =====================================================================
+-- =====================================================
+-- File: 06_clean.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Step 2 of 3. Applies the Phase II cleaning checklist:
+--              trim, strip CR, convert text to NUMBER / TIMESTAMP,
+--              normalise payment codes, split the Items cell into one
+--              row per item and match each item to the catalogue.
+--              Every step writes its row count to STG_CLEAN_LOG.
+-- Run after: 05_staging_load.sql
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

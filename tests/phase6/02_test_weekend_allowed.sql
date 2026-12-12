@@ -1,16 +1,17 @@
--- =====================================================================
--- File        : tests/phase6/02_test_weekend_allowed.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : Weekend (Sat 19-Dec-2026, no holiday): INSERT on ORDERS,
---               ORDER_LINE and PAYMENT succeeds, ALLOWED rows are logged,
---               the compound trigger logs one summary row for a 2-row
---               statement. Ends in ROLLBACK (log rows stay).
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 02_test_weekend_allowed.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: Weekend (Sat 19-Dec-2026, no holiday): INSERT on ORDERS,
+--              ORDER_LINE and PAYMENT succeeds, ALLOWED rows are logged,
+--              the compound trigger logs one summary row for a 2-row
+--              statement. Ends in ROLLBACK (log rows stay).
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

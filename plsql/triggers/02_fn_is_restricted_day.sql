@@ -1,25 +1,26 @@
--- =====================================================================
--- File        : plsql/triggers/02_fn_is_restricted_day.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : PKG_DML_GUARD specification (session state: test date,
---               reference date, bulk-load bypass) and the function
---               FN_IS_RESTRICTED_DAY that decides if DML is allowed.
--- Rule        : DML is DENIED when the checked date
---                 (a) is Monday-Friday, or
---                 (b) is a public holiday that falls in the UPCOMING month.
---               Upcoming month = the calendar month after the reference
---               date (normally SYSDATE):
---                 start = TRUNC(ADD_MONTHS(ref,1),'MM')
---                 end   = ADD_MONTHS(start,1)   (exclusive)
---               e.g. ref 15-Dec-2026 -> 01-Jan-2027 .. 31-Jan-2027.
---               Weekday names use NLS_DATE_LANGUAGE=ENGLISH so the result
---               does not depend on the session language/territory.
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 02_fn_is_restricted_day.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: PKG_DML_GUARD specification (session state: test date,
+--              reference date, bulk-load bypass) and the function
+--              FN_IS_RESTRICTED_DAY that decides if DML is allowed.
+-- Rule: DML is DENIED when the checked date
+--       (a) is Monday-Friday, or
+--       (b) is a public holiday that falls in the UPCOMING month.
+--       Upcoming month = the calendar month after the reference
+--       date (normally SYSDATE):
+--       start = TRUNC(ADD_MONTHS(ref,1),'MM')
+--       end   = ADD_MONTHS(start,1)   (exclusive)
+--       e.g. ref 15-Dec-2026 -> 01-Jan-2027 .. 31-Jan-2027.
+--       Weekday names use NLS_DATE_LANGUAGE=ENGLISH so the result
+--       does not depend on the session language/territory.
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

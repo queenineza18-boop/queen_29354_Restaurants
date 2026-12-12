@@ -1,13 +1,14 @@
--- =====================================================================
--- File        : plsql/triggers/00_run_all.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : Run order for Phase VI objects (07 is run separately as SYS).
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 00_run_all.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: Run order for Phase VI objects (07 is run separately as SYS).
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 @@01_holidays_table.sql
 @@02_fn_is_restricted_day.sql
 @@03_pr_log_dml_attempt.sql

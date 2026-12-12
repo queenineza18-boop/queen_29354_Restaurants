@@ -1,18 +1,19 @@
--- =====================================================================
--- File        : database/setup/03_tablespaces.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB
--- Phase       : III - Database (PDB) Creation
--- Purpose     : Task 3. Creates inside the PDB:
---                 queen_restaurant_data  100M, autoextend next 10M, max 1G
---                 queen_restaurant_idx    50M, autoextend next 10M, max 500M
---                 queen_restaurant_temp   50M, autoextend next 10M, max 500M
---               and makes data/temp the defaults of QUEEN_ADMIN with an
---               unlimited quota on the data and index tablespaces.
--- Run as      : sqlplus / as sysdba   (after 02_create_user.sql)
--- =====================================================================
+-- =====================================================
+-- File: 03_tablespaces.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB
+-- Phase III: Database (PDB) Creation
+-- Description: Task 3. Creates inside the PDB:
+--              queen_restaurant_data  100M, autoextend next 10M, max 1G
+--              queen_restaurant_idx    50M, autoextend next 10M, max 500M
+--              queen_restaurant_temp   50M, autoextend next 10M, max 500M
+--              and makes data/temp the defaults of QUEEN_ADMIN with an
+--              unlimited quota on the data and index tablespaces.
+-- Run as: sqlplus / as sysdba   (after 02_create_user.sql)
+-- =====================================================
 SET ECHO ON
 SET VERIFY OFF
 WHENEVER SQLERROR EXIT

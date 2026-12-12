@@ -1,19 +1,20 @@
--- =====================================================================
--- File        : plsql/triggers/06_trg_order_line_compound.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : Compound trigger on ORDER_LINE:
---                 BEFORE STATEMENT  - checks the rule once (denied -> error)
---                 BEFORE EACH ROW   - collects affected order ids in memory
---                 AFTER STATEMENT   - logs ONE ALLOWED row with a summary
---                                     (rows changed, distinct orders).
---               It never queries ORDER_LINE itself, so no ORA-04091
---               mutating-table error is possible.
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 06_trg_order_line_compound.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: Compound trigger on ORDER_LINE:
+--              BEFORE STATEMENT  - checks the rule once (denied -> error)
+--              BEFORE EACH ROW   - collects affected order ids in memory
+--              AFTER STATEMENT   - logs ONE ALLOWED row with a summary
+--              (rows changed, distinct orders).
+--              It never queries ORDER_LINE itself, so no ORA-04091
+--              mutating-table error is possible.
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
 

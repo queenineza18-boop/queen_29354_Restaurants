@@ -1,15 +1,16 @@
--- =====================================================================
--- File        : database/setup/04_archive_log.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB
--- Phase       : III - Database (PDB) Creation
--- Purpose     : Task 4. Shows the archive log mode and, on this LOCAL
---               installation only, switches the CDB to ARCHIVELOG.
---               Never run the second part on the shared lab server.
--- Run as      : sqlplus / as sysdba
--- =====================================================================
+-- =====================================================
+-- File: 04_archive_log.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB
+-- Phase III: Database (PDB) Creation
+-- Description: Task 4. Shows the archive log mode and, on this LOCAL
+--              installation only, switches the CDB to ARCHIVELOG.
+--              Never run the second part on the shared lab server.
+-- Run as: sqlplus / as sysdba
+-- =====================================================
 -- Why archive logging cannot be enabled for a single PDB:
 --   All PDBs in a CDB share ONE set of online redo logs, owned by the CDB.
 --   Archiving copies those redo logs, so it is a property of the whole

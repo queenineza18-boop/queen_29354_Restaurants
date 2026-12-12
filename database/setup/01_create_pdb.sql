@@ -1,17 +1,18 @@
--- =====================================================================
--- File        : database/setup/01_create_pdb.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB
--- Phase       : III - Database (PDB) Creation
--- Purpose     : Task 1. Creates the pluggable database from PDB$SEED,
---               opens it and saves its state so it reopens after a
---               restart. Name pattern GroupName_StudentID_FirstName_
---               ProjectName_DB: c_29354_queen_restaurant_db (27 chars,
---               letters/digits/underscores, starts with a letter).
--- Run as      : sqlplus / as sysdba   (CDB$ROOT)
--- =====================================================================
+-- =====================================================
+-- File: 01_create_pdb.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB
+-- Phase III: Database (PDB) Creation
+-- Description: Task 1. Creates the pluggable database from PDB$SEED,
+--              opens it and saves its state so it reopens after a
+--              restart. Name pattern GroupName_StudentID_FirstName_
+--              ProjectName_DB: c_29354_queen_restaurant_db (27 chars,
+--              letters/digits/underscores, starts with a letter).
+-- Run as: sqlplus / as sysdba   (CDB$ROOT)
+-- =====================================================
 SET ECHO ON
 SET VERIFY OFF
 WHENEVER SQLERROR EXIT

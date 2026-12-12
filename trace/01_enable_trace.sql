@@ -1,20 +1,21 @@
--- =====================================================================
--- File        : trace/01_enable_trace.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : SQL Trace of two different transactions, each in its own
---               trace file (tracefile_identifier):
---                 TX1 ROSTS_TX1_ORDER   - weekend order + 2 lines through
---                     PKG_RESTAURANT_ORDERS (fires the triggers), ROLLBACK
---                 TX2 ROSTS_TX2_REPORT  - denied weekday UPDATE + audit and
---                     daily sales queries (read work), ROLLBACK
---               Then format the .trc files with tkprof (commands below).
--- Needs       : grants at the end of plsql/triggers/07_security_roles.sql
--- Run as      : QUEEN_ADMIN connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 01_enable_trace.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: SQL Trace of two different transactions, each in its own
+--              trace file (tracefile_identifier):
+--              TX1 ROSTS_TX1_ORDER   - weekend order + 2 lines through
+--              PKG_RESTAURANT_ORDERS (fires the triggers), ROLLBACK
+--              TX2 ROSTS_TX2_REPORT  - denied weekday UPDATE + audit and
+--              daily sales queries (read work), ROLLBACK
+--              Then format the .trc files with tkprof (commands below).
+-- Needs: grants at the end of plsql/triggers/07_security_roles.sql
+-- Run as: QUEEN_ADMIN connected to the PDB
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;

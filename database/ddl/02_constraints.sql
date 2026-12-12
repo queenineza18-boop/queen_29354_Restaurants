@@ -1,16 +1,17 @@
--- =====================================================================
--- File        : database/ddl/02_constraints.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Adds the 15 foreign keys with the delete rule chosen in
---               docs/design/data_dictionary.md section 8.1
---               (CASCADE x4, SET NULL x2, NO ACTION x9), then lists every
---               constraint with its status and validation.
--- Run after   : 01_create_table.sql
--- =====================================================================
+-- =====================================================
+-- File: 02_constraints.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Adds the 15 foreign keys with the delete rule chosen in
+--              docs/design/data_dictionary.md section 8.1
+--              (CASCADE x4, SET NULL x2, NO ACTION x9), then lists every
+--              constraint with its status and validation.
+-- Run after: 01_create_table.sql
+-- =====================================================
 SET ECHO ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
 

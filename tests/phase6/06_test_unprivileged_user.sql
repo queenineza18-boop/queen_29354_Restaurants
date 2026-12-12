@@ -1,16 +1,17 @@
--- =====================================================================
--- File        : tests/phase6/06_test_unprivileged_user.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : ROSTS_CASHIER cannot run direct DML on QUEEN_ADMIN tables
---               (ORA-00942/ORA-01031) and cannot switch the bypass, but can
---               read a granted view. Run after 07_security_roles.sql and
---               after the cashier has changed the expired password.
--- Run as      : SQL*Plus; the script connects as ROSTS_CASHIER
--- =====================================================================
+-- =====================================================
+-- File: 06_test_unprivileged_user.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: ROSTS_CASHIER cannot run direct DML on QUEEN_ADMIN tables
+--              (ORA-00942/ORA-01031) and cannot switch the bypass, but can
+--              read a granted view. Run after 07_security_roles.sql and
+--              after the cashier has changed the expired password.
+-- Run as: SQL*Plus; the script connects as ROSTS_CASHIER
+-- =====================================================
 SET ECHO ON
 SET SERVEROUTPUT ON
 ACCEPT cashier_pw CHAR PROMPT 'ROSTS_CASHIER password: ' HIDE

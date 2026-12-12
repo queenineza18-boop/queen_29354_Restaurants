@@ -1,18 +1,19 @@
--- =====================================================================
--- File        : database/ddl/03_index.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : IV - Tables, Data Loading and Validation
--- Purpose     : Indexes from docs/design/data_dictionary.md section 9:
---               one per foreign key, two composite, one function-based,
---               and the unique function-based index that enforces one
---               row per (item_name, variant) when variant is NULL.
---               All indexes go to the index tablespace from Phase III.
--- Run after   : 02_constraints.sql
--- Requires    : tablespace QUEEN_RESTAURANT_IDX (database/setup/03_tablespaces.sql)
--- =====================================================================
+-- =====================================================
+-- File: 03_index.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase IV: Tables, Data Loading and Validation
+-- Description: Indexes from docs/design/data_dictionary.md section 9:
+--              one per foreign key, two composite, one function-based,
+--              and the unique function-based index that enforces one
+--              row per (item_name, variant) when variant is NULL.
+--              All indexes go to the index tablespace from Phase III.
+-- Run after: 02_constraints.sql
+-- Requires: tablespace QUEEN_RESTAURANT_IDX (database/setup/03_tablespaces.sql)
+-- =====================================================
 SET ECHO ON
 ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
 

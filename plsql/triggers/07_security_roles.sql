@@ -1,17 +1,18 @@
--- =====================================================================
--- File        : plsql/triggers/07_security_roles.sql
--- Student     : Queen Ineza            Student ID : 29354
--- Group       : C
--- Project     : Restaurant Order and Sales Tracking System (ROSTS)
--- PDB         : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
--- Phase       : VI - Triggers, Auditing, Security and Tracing
--- Purpose     : Least privilege: role ROSTS_CLERK and low-privilege user
---               ROSTS_CASHIER. The cashier can log in, run the order
---               package and read the views. No direct INSERT/UPDATE/DELETE
---               on any table, no access to PKG_DML_GUARD.
---               Replace <your_password> before running; never commit it.
--- Run as      : SYS (or a PDB admin with CREATE USER/ROLE) connected to the PDB
--- =====================================================================
+-- =====================================================
+-- File: 07_security_roles.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase VI: Triggers, Auditing, Security and Tracing
+-- Description: Least privilege: role ROSTS_CLERK and low-privilege user
+--              ROSTS_CASHIER. The cashier can log in, run the order
+--              package and read the views. No direct INSERT/UPDATE/DELETE
+--              on any table, no access to PKG_DML_GUARD.
+--              Replace <your_password> before running; never commit it.
+-- Run as: SYS (or a PDB admin with CREATE USER/ROLE) connected to the PDB
+-- =====================================================
 SET ECHO ON
 ALTER SESSION SET CONTAINER = C_29354_QUEEN_RESTAURANT_DB;
 
