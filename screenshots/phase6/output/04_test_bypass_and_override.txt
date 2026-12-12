@@ -1,0 +1,53 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase6/04_test_bypass_and_override.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:33 SAT
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+PASS bypass ON: weekday INSERT accepted
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+PASS bypass OFF: ORA-20501: INSERT on ORDERS denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends that
+are not public holidays of the upcoming month.
+ORA-06512: at "QUEEN_ADMIN.PKG_DML_GUARD", line 85
+ORA-06512: at "QUEEN_ADMIN.TRG_ORDERS_DML_GUARD", line
+3
+ORA-04088: error during execution of trigger 'QUEEN_ADMIN.TRG_ORDERS_DML_GUARD'
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+RESULT     OPERATION
+---------- ----------
+MESSAGE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+DENIED     INSERT
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+BYPASSED   CONFIG
+Bulk-load bypass OFF
+
+BYPASSED   CONFIG
+Bulk-load bypass ON: Phase VI test 04
+
+
+
+PL/SQL procedure successfully completed.
+

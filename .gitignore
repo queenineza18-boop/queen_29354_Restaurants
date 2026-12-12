@@ -22,3 +22,13 @@ Thumbs.db
 desktop.ini
 .DS_Store
 __pycache__/
+
+# Innovation app: local virtual environment and secrets
+innovation/.venv/
+.streamlit/secrets.toml
+# keep the raw trace files for Phase VI evidence
+!trace/*.trc
+
+# Queen's private notes (never pushed)
+MY_TODO.md
+SCREENSHOT_CHECKLIST.md

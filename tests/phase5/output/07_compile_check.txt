@@ -1,0 +1,20 @@
+
+OBJECT_TYPE		STATUS	  COUNT(*)
+----------------------- ------- ----------
+FUNCTION		VALID		 7
+INDEX			VALID		42
+PACKAGE 		VALID		 2
+PACKAGE BODY		VALID		 2
+PROCEDURE		VALID		 5
+SEQUENCE		VALID		13
+TABLE			VALID		25
+TRIGGER 		VALID		 4
+VIEW			VALID		 6
+
+9 rows selected.
+
+
+    ERRORS
+----------
+	 0
+

@@ -1,0 +1,82 @@
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+line 1: Order item added successfully. Line total: 10000, order total: 10000
+line 2: Order item added successfully. Line total: 5000, order total: 15000
+total: 15000
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+TX1_TRACE_FILE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+C:\APP\AROIS\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_33724_ROSTS_TX1_ORDER.trc
+
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+expected: ORA-20501: UPDATE on MENU_ITEM denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends that are not public holidays of the upcoming month.
+ORA-06512: at "QUEEN_ADMIN.PKG_DML_GUARD", line
+85
+ORA-06512: at "QUEEN_ADMIN.TRG_MENU_ITEM_DML_GUARD", line 3
+ORA-04088: error during execution of trigger 'QUEEN_ADMIN.TRG_MENU_ITEM_DML_GUARD'
+
+PL/SQL procedure successfully completed.
+
+
+OUTLET_COD SALE_DAY    RECEIPTS ITEMS_SOLD NET_AMOUNT TAX_AMOUNT TOTAL_AMOUNT
+---------- --------- ---------- ---------- ---------- ---------- ------------
+SHOP001    02-JAN-25	     82 	94 1808108.12 198891.879      2007000
+SHOP001    03-JAN-25	    101        122 2334234.25 256765.752      2591000
+SHOP001    04-JAN-25	     99        115 2227927.94 245072.056      2473000
+SHOP001    05-JAN-25	     90        106 1904504.52 209495.481      2114000
+SHOP001    06-JAN-25	     82 	90 1698198.21 186801.793      1885000
+SHOP001    07-JAN-25	     96        111 2227027.04 244972.961      2472000
+
+6 rows selected.
+
+
+DB_USER 															 RESULT       COUNT(*)
+-------------------------------------------------------------------------------------------------------------------------------- ---------- ----------
+QUEEN_ADMIN															 ALLOWED	    74
+QUEEN_ADMIN															 DENIED 	    43
+QUEEN_ADMIN															 BYPASSED	     6
+
+
+Rollback complete.
+
+
+TX2_TRACE_FILE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+C:\APP\AROIS\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_33724_ROSTS_TX2_REPORT.trc
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+

@@ -1,0 +1,14 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @plsql/analytics/01_cursor_bulk_collect.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:32 SAT
+
+Orders in table: 550
+Mismatched headers found: 16
+Headers updated in bulk : 16
+Dry run: rolled back to sp_before_bulk.
+
+PL/SQL procedure successfully completed.
+

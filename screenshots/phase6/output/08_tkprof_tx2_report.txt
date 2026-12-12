@@ -1,0 +1,43 @@
+﻿C:\Users\arois\Qn\repo> type trace\tx2_report_tkprof.txt   (OVERALL TOTALS)
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        7      0.02       0.02          2         58          2           0
+Execute      7      0.00       0.00          0          0          0           2
+Fetch        6      0.00       0.00          0         30          0          10
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       20      0.02       0.03          2         88          2          12
+
+Misses in library cache during parse: 5
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       85      0.04       0.03          0          4          0           0
+Execute    114      0.11       0.10          0        121          6           2
+Fetch      420      0.01       0.03          0       2086          0         366
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      619      0.17       0.17          0       2211          6         368
+
+Misses in library cache during parse: 40
+Misses in library cache during execute: 37
+
+   18  user  SQL statements in session.
+   60  internal SQL statements in session.
+   78  SQL statements in session.
+********************************************************************************
+Trace file: C:\app\arois\product\21c\diag\rdbms\xe\xe\trace\xe_ora_33724_ROSTS_TX2_REPORT.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+      18  user  SQL statements in trace file.
+      60  internal SQL statements in trace file.
+      78  SQL statements in trace file.
+      54  unique SQL statements in trace file.
+    2301  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

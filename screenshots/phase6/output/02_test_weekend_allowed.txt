@@ -1,0 +1,25 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase6/02_test_weekend_allowed.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:33 SAT
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+PASS weekend INSERTs accepted, order_id 100636
+PASS ALLOWED rows logged: 3 (expected 3)
+PASS compound summary: 2 row(s) in 1 order(s): 100636
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+

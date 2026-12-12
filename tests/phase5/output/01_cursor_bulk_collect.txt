@@ -1,0 +1,7 @@
+Orders in table: 550
+Mismatched headers found: 16
+Headers updated in bulk : 16
+Dry run: rolled back to sp_before_bulk.
+
+PL/SQL procedure successfully completed.
+

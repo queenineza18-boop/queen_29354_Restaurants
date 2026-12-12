@@ -1,13 +1,14 @@
-
-
- Student Name: Queen Ineza
- Student ID: 29354
- Group: C
- Project: Restaurant Order and Sales Tracking System
- Phase V: PL/SQL Development
- Description: Calculates the outstanding order balance
- File: 02_fn_get_order_balance.sql
-
+-- =====================================================
+-- File: 02_fn_get_order_balance.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase V: PL/SQL Development
+-- Description: Lookup function. Returns what is still owed on an order
+--              (total_amount - amount_paid).
+-- =====================================================
 
 CREATE OR REPLACE FUNCTION FN_GET_ORDER_BALANCE (
     p_order_id IN ORDERS.ORDER_ID%TYPE

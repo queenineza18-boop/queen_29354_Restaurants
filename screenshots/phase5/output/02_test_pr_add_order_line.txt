@@ -1,0 +1,16 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase5/02_test_pr_add_order_line.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:32 SAT
+
+T2.1 Order item added successfully. Line total: 10000 | expected 10000 got 10000
+T2.2 Order item added successfully. Line total: 2500
+T2.3 ORA-20011: Quantity must be greater than zero.
+T2.4 ORA-20014: Order or menu item was not found.
+T2.5 ORA-20015: Duplicate order line ID or line number.
+T2.6 ORA-20012: Items can only be added to open orders.
+
+PL/SQL procedure successfully completed.
+

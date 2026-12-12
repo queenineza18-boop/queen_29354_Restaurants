@@ -1,0 +1,292 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/08_constraint_test.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:31 SAT
+
+
+Session altered.
+
+
+PDB                            USER
+------------------------------ --------------------------------------------------------------------------------------------------------------------------------
+SYSTIMESTAMP
+---------------------------------------------------------------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN
+12-DEC-26 05.31.36.018000 PM +02:00
+
+
+1 row selected.
+
+INSERT INTO outlet (outlet_code, outlet_name, city) VALUES ('SHOP001','Duplicate shop','Kigali')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (QUEEN_ADMIN.PK_OUTLET) violated
+
+
+INSERT INTO orders (order_no, outlet_code, ordered_at) VALUES ('TEST-FK-01','NOSHOP', SYSTIMESTAMP)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (QUEEN_ADMIN.FK_ORDERS_OUTLET) violated - parent key not found
+
+
+INSERT INTO menu_item (category_id, item_name, unit_price) VALUES (1, NULL, 10000)
+                                                                      *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("QUEEN_ADMIN"."MENU_ITEM"."ITEM_NAME")
+
+
+INSERT INTO orders (order_no, outlet_code, ordered_at)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (QUEEN_ADMIN.UQ_ORDERS_ORDER_NO) violated
+
+
+INSERT INTO menu_item (category_id, item_name, variant, unit_price)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (QUEEN_ADMIN.UQ_MENU_ITEM_ITEM_VARIANT) violated
+
+
+UPDATE menu_item SET unit_price = -5 WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (QUEEN_ADMIN.CK_MENU_ITEM_UNIT_PRICE) violated
+
+
+UPDATE orders SET status = 'LOST' WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (QUEEN_ADMIN.CK_ORDERS_STATUS) violated
+
+
+UPDATE orders SET total_amount = total_amount + 1000 WHERE total_amount > 0 AND ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (QUEEN_ADMIN.CK_ORDERS_AMOUNTS) violated
+
+
+UPDATE order_line SET line_total = line_total + 1 WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (QUEEN_ADMIN.CK_ORDER_LINE_TOTAL) violated
+
+
+INSERT INTO promotion (promo_name, discount_pct, valid_from, valid_to)
+*
+ERROR at line 1:
+ORA-02290: check constraint (QUEEN_ADMIN.CK_PROMOTION_VALID_DATES) violated
+
+
+UPDATE vw_active_menu SET is_active = 'N' WHERE ROWNUM = 1
+       *
+ERROR at line 1:
+ORA-01402: view WITH CHECK OPTION where-clause violation
+
+
+UPDATE vw_staff_directory SET full_name = 'X' WHERE ROWNUM = 1
+                              *
+ERROR at line 1:
+ORA-42399: cannot perform a DML operation on a read-only view
+
+
+
+1 row created.
+
+
+ORDER_NO                       STATUS     NET_AMOUNT TOTAL_AMOUNT AMOUNT_PAID L
+------------------------------ ---------- ---------- ------------ ----------- -
+TEST-DEFAULT-01                PAID                0            0           0 N
+
+1 row selected.
+
+
+Rollback complete.
+
+
+TABLE_NAME             CONSTRAINT_NAME                      C STATUS   VALIDATED
+---------------------- ------------------------------------ - -------- -------------
+AUDIT_LOG              NN_AUDIT_LOG_AUDIT_ID                C ENABLED  VALIDATED
+AUDIT_LOG              NN_AUDIT_LOG_TABLE_NAME              C ENABLED  VALIDATED
+AUDIT_LOG              NN_AUDIT_LOG_RECORD_KEY              C ENABLED  VALIDATED
+AUDIT_LOG              NN_AUDIT_LOG_ACTION                  C ENABLED  VALIDATED
+AUDIT_LOG              NN_AUDIT_LOG_DB_USER                 C ENABLED  VALIDATED
+AUDIT_LOG              NN_AUDIT_LOG_LOGGED_AT               C ENABLED  VALIDATED
+AUDIT_LOG              CK_AUDIT_LOG_ACTION                  C ENABLED  VALIDATED
+AUDIT_LOG              PK_AUDIT_LOG                         P ENABLED  VALIDATED
+DML_ATTEMPT_LOG        NN_DML_ATTEMPT_LOG_DB_USER           C ENABLED  VALIDATED
+DML_ATTEMPT_LOG        NN_DML_ATTEMPT_LOG_ATTEMPTED_AT      C ENABLED  VALIDATED
+DML_ATTEMPT_LOG        NN_DML_ATTEMPT_LOG_TABLE_NAME        C ENABLED  VALIDATED
+DML_ATTEMPT_LOG        NN_DML_ATTEMPT_LOG_OPERATION         C ENABLED  VALIDATED
+DML_ATTEMPT_LOG        NN_DML_ATTEMPT_LOG_RESULT            C ENABLED  VALIDATED
+DML_ATTEMPT_LOG        CK_DML_ATTEMPT_LOG_OPERATION         C ENABLED  VALIDATED
+DML_ATTEMPT_LOG        CK_DML_ATTEMPT_LOG_RESULT            C ENABLED  VALIDATED
+DML_ATTEMPT_LOG        NN_DML_ATTEMPT_LOG_ATTEMPT_ID        C ENABLED  VALIDATED
+DML_ATTEMPT_LOG        PK_DML_ATTEMPT_LOG                   P ENABLED  VALIDATED
+HOLIDAYS               NN_HOLIDAYS_HOLIDAY_NAME             C ENABLED  VALIDATED
+HOLIDAYS               NN_HOLIDAYS_HOLIDAY_TYPE             C ENABLED  VALIDATED
+HOLIDAYS               NN_HOLIDAYS_IS_CONFIRMED             C ENABLED  VALIDATED
+HOLIDAYS               NN_HOLIDAYS_CREATED_AT               C ENABLED  VALIDATED
+HOLIDAYS               CK_HOLIDAYS_DATE_TRUNC               C ENABLED  VALIDATED
+HOLIDAYS               CK_HOLIDAYS_HOLIDAY_TYPE             C ENABLED  VALIDATED
+HOLIDAYS               CK_HOLIDAYS_IS_CONFIRMED             C ENABLED  VALIDATED
+HOLIDAYS               NN_HOLIDAYS_HOLIDAY_DATE             C ENABLED  VALIDATED
+HOLIDAYS               PK_HOLIDAYS                          P ENABLED  VALIDATED
+INGREDIENT             NN_INGREDIENT_INGREDIENT_ID          C ENABLED  VALIDATED
+INGREDIENT             NN_INGREDIENT_NAME                   C ENABLED  VALIDATED
+INGREDIENT             NN_INGREDIENT_UNIT                   C ENABLED  VALIDATED
+INGREDIENT             NN_INGREDIENT_QTY_ON_HAND            C ENABLED  VALIDATED
+INGREDIENT             NN_INGREDIENT_REORDER_LEVEL          C ENABLED  VALIDATED
+INGREDIENT             CK_INGREDIENT_REORDER_LEVEL          C ENABLED  VALIDATED
+INGREDIENT             CK_INGREDIENT_UNIT                   C ENABLED  VALIDATED
+INGREDIENT             CK_INGREDIENT_QTY_ON_HAND            C ENABLED  VALIDATED
+INGREDIENT             PK_INGREDIENT                        P ENABLED  VALIDATED
+INGREDIENT             UQ_INGREDIENT_INGREDIENT_NAME        U ENABLED  VALIDATED
+MENU_CATEGORY          NN_MENU_CATEGORY_NAME                C ENABLED  VALIDATED
+MENU_CATEGORY          NN_MENU_CATEGORY_CATEGORY_ID         C ENABLED  VALIDATED
+MENU_CATEGORY          PK_MENU_CATEGORY                     P ENABLED  VALIDATED
+MENU_CATEGORY          UQ_MENU_CATEGORY_CATEGORY_NAME       U ENABLED  VALIDATED
+MENU_ITEM              NN_MENU_ITEM_UNIT_PRICE              C ENABLED  VALIDATED
+MENU_ITEM              NN_MENU_ITEM_IS_ACTIVE               C ENABLED  VALIDATED
+MENU_ITEM              NN_MENU_ITEM_ITEM_NAME               C ENABLED  VALIDATED
+MENU_ITEM              NN_MENU_ITEM_CATEGORY_ID             C ENABLED  VALIDATED
+MENU_ITEM              CK_MENU_ITEM_UNIT_PRICE              C ENABLED  VALIDATED
+MENU_ITEM              CK_MENU_ITEM_IS_ACTIVE               C ENABLED  VALIDATED
+MENU_ITEM              NN_MENU_ITEM_MENU_ITEM_ID            C ENABLED  VALIDATED
+MENU_ITEM              PK_MENU_ITEM                         P ENABLED  VALIDATED
+MENU_ITEM              FK_MENU_ITEM_CATEGORY                R ENABLED  VALIDATED
+MENU_ITEM_INGREDIENT   NN_MII_MENU_ITEM_ID                  C ENABLED  VALIDATED
+MENU_ITEM_INGREDIENT   NN_MII_INGREDIENT_ID                 C ENABLED  VALIDATED
+MENU_ITEM_INGREDIENT   NN_MII_QTY_PER_UNIT                  C ENABLED  VALIDATED
+MENU_ITEM_INGREDIENT   CK_MENU_ITEM_INGREDIENT_QTY          C ENABLED  VALIDATED
+MENU_ITEM_INGREDIENT   PK_MENU_ITEM_INGREDIENT              P ENABLED  VALIDATED
+MENU_ITEM_INGREDIENT   FK_MENU_ITEM_INGREDIENT_INGREDIENT   R ENABLED  VALIDATED
+MENU_ITEM_INGREDIENT   FK_MENU_ITEM_INGREDIENT_ITEM         R ENABLED  VALIDATED
+ORDERS                 CK_ORDERS_LOYALTY_USED               C ENABLED  VALIDATED
+ORDERS                 CK_ORDERS_AMOUNTS                    C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_ORDER_ID                   C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_ORDER_NO                   C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_OUTLET_CODE                C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_ORDERED_AT                 C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_STATUS                     C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_NET_AMOUNT                 C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_TAX_AMOUNT                 C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_TOTAL_AMOUNT               C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_AMOUNT_PAID                C ENABLED  VALIDATED
+ORDERS                 NN_ORDERS_LOYALTY_USED               C ENABLED  VALIDATED
+ORDERS                 CK_ORDERS_STATUS                     C ENABLED  VALIDATED
+ORDERS                 CK_ORDERS_NET_AMOUNT                 C ENABLED  VALIDATED
+ORDERS                 CK_ORDERS_TAX_AMOUNT                 C ENABLED  VALIDATED
+ORDERS                 CK_ORDERS_TOTAL_AMOUNT               C ENABLED  VALIDATED
+ORDERS                 CK_ORDERS_AMOUNT_PAID                C ENABLED  VALIDATED
+ORDERS                 PK_ORDERS                            P ENABLED  VALIDATED
+ORDERS                 FK_ORDERS_OUTLET                     R ENABLED  VALIDATED
+ORDERS                 FK_ORDERS_STAFF                      R ENABLED  VALIDATED
+ORDERS                 UQ_ORDERS_ORDER_NO                   U ENABLED  VALIDATED
+ORDER_LINE             NN_ORDER_LINE_ORDER_LINE_ID          C ENABLED  VALIDATED
+ORDER_LINE             NN_ORDER_LINE_ORDER_ID               C ENABLED  VALIDATED
+ORDER_LINE             NN_ORDER_LINE_MENU_ITEM_ID           C ENABLED  VALIDATED
+ORDER_LINE             NN_ORDER_LINE_LINE_NO                C ENABLED  VALIDATED
+ORDER_LINE             NN_ORDER_LINE_QUANTITY               C ENABLED  VALIDATED
+ORDER_LINE             NN_ORDER_LINE_UNIT_PRICE             C ENABLED  VALIDATED
+ORDER_LINE             NN_ORDER_LINE_LINE_TOTAL             C ENABLED  VALIDATED
+ORDER_LINE             CK_ORDER_LINE_LINE_NO                C ENABLED  VALIDATED
+ORDER_LINE             CK_ORDER_LINE_QUANTITY               C ENABLED  VALIDATED
+ORDER_LINE             CK_ORDER_LINE_UNIT_PRICE             C ENABLED  VALIDATED
+ORDER_LINE             CK_ORDER_LINE_TOTAL                  C ENABLED  VALIDATED
+ORDER_LINE             PK_ORDER_LINE                        P ENABLED  VALIDATED
+ORDER_LINE             FK_ORDER_LINE_MENU_ITEM              R ENABLED  VALIDATED
+ORDER_LINE             FK_ORDER_LINE_ORDER                  R ENABLED  VALIDATED
+ORDER_LINE             UQ_ORDER_LINE_ORDER_LINE_NO          U ENABLED  VALIDATED
+ORDER_PROMOTION        NN_ORDER_PROMOTION_ORDER             C ENABLED  VALIDATED
+ORDER_PROMOTION        CK_ORDER_PROMOTION_DISCOUNT_AMOUNT   C ENABLED  VALIDATED
+ORDER_PROMOTION        CK_ORDER_PROMOTION_DISCOUNT_PCT      C ENABLED  VALIDATED
+ORDER_PROMOTION        NN_ORDER_PROMOTION_AMOUNT            C ENABLED  VALIDATED
+ORDER_PROMOTION        NN_ORDER_PROMOTION_PCT               C ENABLED  VALIDATED
+
+TABLE_NAME             CONSTRAINT_NAME                      C STATUS   VALIDATED
+---------------------- ------------------------------------ - -------- -------------
+ORDER_PROMOTION        NN_ORDER_PROMOTION_PROMO             C ENABLED  VALIDATED
+ORDER_PROMOTION        NN_ORDER_PROMOTION_ORDER_PROMOTION_I C ENABLED  VALIDATED
+                       D
+
+ORDER_PROMOTION        PK_ORDER_PROMOTION                   P ENABLED  VALIDATED
+ORDER_PROMOTION        FK_ORDER_PROMOTION_ORDER             R ENABLED  VALIDATED
+ORDER_PROMOTION        FK_ORDER_PROMOTION_PROMOTION         R ENABLED  VALIDATED
+ORDER_PROMOTION        UQ_ORDER_PROMOTION_ORDER_PROMOTION   U ENABLED  VALIDATED
+OUTLET                 NN_OUTLET_OUTLET_CODE                C ENABLED  VALIDATED
+OUTLET                 NN_OUTLET_OUTLET_NAME                C ENABLED  VALIDATED
+OUTLET                 CK_OUTLET_IS_ACTIVE                  C ENABLED  VALIDATED
+OUTLET                 NN_OUTLET_IS_ACTIVE                  C ENABLED  VALIDATED
+OUTLET                 NN_OUTLET_CITY                       C ENABLED  VALIDATED
+OUTLET                 PK_OUTLET                            P ENABLED  VALIDATED
+OUTLET                 UQ_OUTLET_OUTLET_NAME                U ENABLED  VALIDATED
+PAYMENT                NN_PAYMENT_PAYMENT_ID                C ENABLED  VALIDATED
+PAYMENT                CK_PAYMENT_STATUS                    C ENABLED  VALIDATED
+PAYMENT                NN_PAYMENT_STATUS                    C ENABLED  VALIDATED
+PAYMENT                CK_PAYMENT_AMOUNT                    C ENABLED  VALIDATED
+PAYMENT                NN_PAYMENT_ORDER_ID                  C ENABLED  VALIDATED
+PAYMENT                NN_PAYMENT_AMOUNT                    C ENABLED  VALIDATED
+PAYMENT                NN_PAYMENT_PAID_AT                   C ENABLED  VALIDATED
+PAYMENT                NN_PAYMENT_PAY_METHOD_CODE           C ENABLED  VALIDATED
+PAYMENT                PK_PAYMENT                           P ENABLED  VALIDATED
+PAYMENT                FK_PAYMENT_METHOD                    R ENABLED  VALIDATED
+PAYMENT                FK_PAYMENT_ORDER                     R ENABLED  VALIDATED
+PAYMENT_METHOD         NN_PAYMENT_METHOD_IS_CASH            C ENABLED  VALIDATED
+PAYMENT_METHOD         CK_PAYMENT_METHOD_IS_CASH            C ENABLED  VALIDATED
+PAYMENT_METHOD         NN_PAYMENT_METHOD_NAME               C ENABLED  VALIDATED
+PAYMENT_METHOD         NN_PAYMENT_METHOD_CODE               C ENABLED  VALIDATED
+PAYMENT_METHOD         PK_PAYMENT_METHOD                    P ENABLED  VALIDATED
+PAYMENT_METHOD         UQ_PAYMENT_METHOD_METHOD_NAME        U ENABLED  VALIDATED
+PRICE_HISTORY          NN_PRICE_HISTORY_CHANGED_BY          C ENABLED  VALIDATED
+PRICE_HISTORY          NN_PRICE_HISTORY_NEW_PRICE           C ENABLED  VALIDATED
+PRICE_HISTORY          NN_PRICE_HISTORY_ITEM                C ENABLED  VALIDATED
+PRICE_HISTORY          CK_PRICE_HISTORY_NEW_PRICE           C ENABLED  VALIDATED
+PRICE_HISTORY          NN_PRICE_HISTORY_CHANGED_AT          C ENABLED  VALIDATED
+PRICE_HISTORY          CK_PRICE_HISTORY_CHANGE              C ENABLED  VALIDATED
+PRICE_HISTORY          NN_PRICE_HISTORY_PRICE_HISTORY_ID    C ENABLED  VALIDATED
+PRICE_HISTORY          PK_PRICE_HISTORY                     P ENABLED  VALIDATED
+PRICE_HISTORY          FK_PRICE_HISTORY_ITEM                R ENABLED  VALIDATED
+PROMOTION              CK_PROMOTION_VALID_DATES             C ENABLED  VALIDATED
+PROMOTION              CK_PROMOTION_DISCOUNT_PCT            C ENABLED  VALIDATED
+PROMOTION              NN_PROMOTION_VALID_TO                C ENABLED  VALIDATED
+PROMOTION              NN_PROMOTION_VALID_FROM              C ENABLED  VALIDATED
+PROMOTION              NN_PROMOTION_DISCOUNT_PCT            C ENABLED  VALIDATED
+PROMOTION              NN_PROMOTION_PROMO_NAME              C ENABLED  VALIDATED
+PROMOTION              NN_PROMOTION_PROMOTION_ID            C ENABLED  VALIDATED
+PROMOTION              PK_PROMOTION                         P ENABLED  VALIDATED
+PROMOTION              UQ_PROMOTION_PROMO_NAME              U ENABLED  VALIDATED
+STAFF                  NN_STAFF_STAFF_ID                    C ENABLED  VALIDATED
+STAFF                  CK_STAFF_IS_ACTIVE                   C ENABLED  VALIDATED
+STAFF                  CK_STAFF_HIRE_DATE                   C ENABLED  VALIDATED
+STAFF                  NN_STAFF_OUTLET_CODE                 C ENABLED  VALIDATED
+STAFF                  CK_STAFF_ROLE                        C ENABLED  VALIDATED
+STAFF                  NN_STAFF_ROLE                        C ENABLED  VALIDATED
+STAFF                  NN_STAFF_HIRE_DATE                   C ENABLED  VALIDATED
+STAFF                  NN_STAFF_IS_ACTIVE                   C ENABLED  VALIDATED
+STAFF                  NN_STAFF_FULL_NAME                   C ENABLED  VALIDATED
+STAFF                  PK_STAFF                             P ENABLED  VALIDATED
+STAFF                  FK_STAFF_OUTLET                      R ENABLED  VALIDATED
+STOCK_MOVEMENT         NN_STOCK_MOVEMENT_QTY                C ENABLED  VALIDATED
+STOCK_MOVEMENT         CK_STOCK_MOVEMENT_SIGN               C ENABLED  VALIDATED
+STOCK_MOVEMENT         CK_STOCK_MOVEMENT_QTY                C ENABLED  VALIDATED
+STOCK_MOVEMENT         NN_STOCK_MOVEMENT_MOVEMENT_ID        C ENABLED  VALIDATED
+STOCK_MOVEMENT         NN_STOCK_MOVEMENT_INGREDIENT         C ENABLED  VALIDATED
+STOCK_MOVEMENT         NN_STOCK_MOVEMENT_TYPE               C ENABLED  VALIDATED
+STOCK_MOVEMENT         NN_STOCK_MOVEMENT_MOVED_AT           C ENABLED  VALIDATED
+STOCK_MOVEMENT         CK_STOCK_MOVEMENT_TYPE               C ENABLED  VALIDATED
+STOCK_MOVEMENT         PK_STOCK_MOVEMENT                    P ENABLED  VALIDATED
+STOCK_MOVEMENT         FK_STOCK_MOVEMENT_ORDER              R ENABLED  VALIDATED
+STOCK_MOVEMENT         FK_STOCK_MOVEMENT_INGREDIENT         R ENABLED  VALIDATED
+
+167 rows selected.
+
+
+STATUS   VALIDATED     CONSTRAINTS
+-------- ------------- -----------
+ENABLED  VALIDATED             167
+ENABLED  NOT VALIDATED           2
+
+2 rows selected.
+

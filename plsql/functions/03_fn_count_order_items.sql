@@ -1,12 +1,14 @@
-
- 
- Student Name: Queen Ineza
- Student ID: 29354
-Group: [YOUR GROUP]
- Project: Restaurant Order and Sales Tracking System
- Phase V: PL/SQL Development
-Description: Counts the number of items in an order
-File: 03_fn_count_order_items.sql
+-- =====================================================
+-- File: 03_fn_count_order_items.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase V: PL/SQL Development
+-- Description: Lookup function. Counts the lines on an order (0 for an
+--              order with no lines).
+-- =====================================================
 
 CREATE OR REPLACE FUNCTION FN_COUNT_ORDER_ITEMS (
     p_order_id IN ORDERS.ORDER_ID%TYPE

@@ -1,11 +1,14 @@
-
- Student Name: Queen Ineza
- Student ID: 29354
- Group: C
-Project: Restaurant Order and Sales Tracking System
-   Phase V: PL/SQL Development
- Description: Checks whether an order is fully paid
-
+-- =====================================================
+-- File: 04_fn_is_order_fully_paid.sql
+-- Student Name: Queen Ineza
+-- Student ID: 29354
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
+-- Phase V: PL/SQL Development
+-- Description: Validation function. Returns 1 when an order is fully
+--              paid, otherwise 0.
+-- =====================================================
 
 CREATE OR REPLACE FUNCTION FN_IS_ORDER_FULLY_PAID (
     p_order_id IN ORDERS.ORDER_ID%TYPE

@@ -1,194 +1,128 @@
-- File: 03_test_payment_requirements.sql
+-- =====================================================
+-- File: 03_pr_record_payment.sql
 -- Student Name: Queen Ineza
 -- Student ID: 29354
--- Group: [YOUR GROUP]
--- Project: Restaurant Order and Sales Tracking System
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
 -- Phase V: PL/SQL Development
+-- Description: Records a payment (BCA / CASH / GOFOOD) against an
+--              order, adds it to ORDERS.amount_paid and marks the
+--              order PAID once the balance reaches zero.
+--              COMMIT is left to the caller (see plsql/README.md Q5).
+-- Note: this file used to hold a pasted SQL*Plus session instead of
+--       the procedure; that session's test now lives in
+--       tests/phase5/03_test_pr_record_payment.sql
+-- =====================================================
 
+CREATE OR REPLACE PROCEDURE PR_RECORD_PAYMENT (
+    p_payment_id  IN  PAYMENT.PAYMENT_ID%TYPE,
+    p_order_id    IN  PAYMENT.ORDER_ID%TYPE,
+    p_method_code IN  PAYMENT.METHOD_CODE%TYPE,
+    p_amount      IN  PAYMENT.AMOUNT%TYPE,
+    p_status      IN  PAYMENT.STATUS%TYPE,
+    p_result      OUT VARCHAR2
+)
+IS
+    v_order_status ORDERS.STATUS%TYPE;
+    v_total_amount ORDERS.TOTAL_AMOUNT%TYPE;
+    v_amount_paid  ORDERS.AMOUNT_PAID%TYPE;
+    v_method_code  PAYMENT_METHOD.METHOD_CODE%TYPE;
+    v_status       PAYMENT.STATUS%TYPE;
 
+    e_order_not_payable EXCEPTION;
+    e_overpayment       EXCEPTION;
+BEGIN
+    -- 1. Validate inputs
+    IF p_amount IS NULL OR p_amount <= 0 THEN
+        RAISE_APPLICATION_ERROR(-20021,
+            'Payment amount must be greater than zero.');
+    END IF;
 
-SQL> SELECT METHOD_CODE, METHOD_NAME, IS_CASH
-  2  FROM PAYMENT_METHOD
-  3  ORDER BY METHOD_CODE;
+    v_status := UPPER(TRIM(NVL(p_status, 'SETTLED')));
+    IF v_status NOT IN ('SETTLED', 'VOID') THEN
+        RAISE_APPLICATION_ERROR(-20022,
+            'Payment status must be SETTLED or VOID.');
+    END IF;
 
-no rows selected
+    -- 2. Payment method must exist (NO_DATA_FOUND otherwise)
+    BEGIN
+        SELECT METHOD_CODE
+        INTO v_method_code
+        FROM PAYMENT_METHOD
+        WHERE METHOD_CODE = UPPER(TRIM(p_method_code));
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RAISE_APPLICATION_ERROR(-20023,
+                'Unknown payment method: ' || p_method_code);
+    END;
 
-SQL>
-SQL> PROMPT =========================================
-=========================================
-SQL> PROMPT 3. PAYMENT TABLE RECORD COUNT
-3. PAYMENT TABLE RECORD COUNT
-SQL> PROMPT =========================================
-=========================================
-SQL>
-SQL> SELECT COUNT(*) AS TOTAL_PAYMENTS
-  2  FROM PAYMENT;
+    -- 3. Lock the order row so two tills cannot pay it at once
+    SELECT STATUS, TOTAL_AMOUNT, AMOUNT_PAID
+    INTO v_order_status, v_total_amount, v_amount_paid
+    FROM ORDERS
+    WHERE ORDER_ID = p_order_id
+    FOR UPDATE;
 
-TOTAL_PAYMENTS
---------------
-             0
+    IF v_order_status IN ('CANCELLED', 'CLOSED') THEN
+        RAISE e_order_not_payable;
+    END IF;
 
-SQL>
-SQL> PROMPT =========================================
-=========================================
-SQL> PROMPT 4. ORDER TABLE RECORD COUNT
-4. ORDER TABLE RECORD COUNT
-SQL> PROMPT =========================================
-=========================================
-SQL>
-SQL> SELECT COUNT(*) AS TOTAL_ORDERS
-  2  FROM ORDERS;
+    IF v_status = 'SETTLED'
+       AND v_amount_paid + p_amount > v_total_amount THEN
+        RAISE e_overpayment;
+    END IF;
 
-TOTAL_ORDERS
-------------
-           0
+    -- 4. Insert the payment
+    INSERT INTO PAYMENT (
+        PAYMENT_ID, ORDER_ID, METHOD_CODE, PAID_AT, AMOUNT, STATUS
+    )
+    VALUES (
+        p_payment_id, p_order_id, v_method_code,
+        SYSTIMESTAMP, p_amount, v_status
+    );
 
-SQL> @plsql/tests/03_test_payment_requirements.sql
-SP2-0310: unable to open file "plsql/tests/03_test_payment_requirements.sql"
-SQL> @C:\Users\YOUR_USERNAME\Documents\queen_29354_Restaurants\plsql\tests\03_test_payment_requirements.sql
-SP2-0310: unable to open file "C:\Users\YOUR_USERNAME\Documents\queen_29354_Restaurants\plsql\tests\03_test_payment_requirements.sql"
-SQL> SELECT CONSTRAINT_NAME, SEARCH_CONDITION
-  2  FROM USER_CONSTRAINTS
-  3  WHERE TABLE_NAME = 'PAYMENT'
-  4  AND CONSTRAINT_TYPE = 'C';
+    -- 5. Only a settled payment changes what has been paid
+    IF v_status = 'SETTLED' THEN
+        v_amount_paid := v_amount_paid + p_amount;
 
-CONSTRAINT_NAME                                                                                                                  SEARCH_CONDITION
--------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------
-SYS_C008313                                                                                                                      "PAYMENT_ID" IS NOT NULL
-SYS_C008314                                                                                                                      "ORDER_ID" IS NOT NULL
-SYS_C008315                                                                                                                      "METHOD_CODE" IS NOT NULL
-SYS_C008316                                                                                                                      "PAID_AT" IS NOT NULL
-SYS_C008317                                                                                                                      "AMOUNT" IS NOT NULL
-SYS_C008318                                                                                                                      "STATUS" IS NOT NULL
-CK_PAYMENT_AMOUNT                                                                                                                amount > 0
-CK_PAYMENT_STATUS                                                                                                                status IN ('SETTLED', 'VOID')
+        UPDATE ORDERS
+        SET AMOUNT_PAID = v_amount_paid,
+            STATUS      = CASE
+                            WHEN v_amount_paid >= v_total_amount
+                            THEN 'PAID'
+                            ELSE STATUS
+                          END
+        WHERE ORDER_ID = p_order_id;
+    END IF;
 
-8 rows selected.
+    p_result := 'Payment recorded successfully. Amount paid: '
+                || TO_CHAR(v_amount_paid);
 
-SQL> SELECT METHOD_CODE, METHOD_NAME, IS_CASH
-  2  FROM PAYMENT_METHOD
-  3  ORDER BY METHOD_CODE;
+EXCEPTION
+    WHEN e_order_not_payable THEN
+        RAISE_APPLICATION_ERROR(-20024,
+            'Order ' || p_order_id || ' is ' || v_order_status
+            || ' and cannot take payments.');
 
-no rows selected
+    WHEN e_overpayment THEN
+        RAISE_APPLICATION_ERROR(-20025,
+            'Payment of ' || p_amount || ' exceeds the balance of '
+            || TO_CHAR(v_total_amount - v_amount_paid) || '.');
 
-SQL> SELECT CONSTRAINT_NAME, SEARCH_CONDITION
-  2  FROM USER_CONSTRAINTS
-  3  WHERE TABLE_NAME IN ('OUTLET', 'PAYMENT_METHOD')
-  4  AND CONSTRAINT_TYPE = 'C'
-  5  ORDER BY TABLE_NAME, CONSTRAINT_NAME;
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20026, 'Order was not found.');
 
-CONSTRAINT_NAME                                                                                                                  SEARCH_CONDITION
--------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------
-CK_OUTLET_IS_ACTIVE                                                                                                              is_active IN ('Y', 'N')
-SYS_C008220                                                                                                                      "OUTLET_CODE" IS NOT NULL
-SYS_C008221                                                                                                                      "OUTLET_NAME" IS NOT NULL
-SYS_C008222                                                                                                                      "CITY" IS NOT NULL
-SYS_C008223                                                                                                                      "IS_ACTIVE" IS NOT NULL
-CK_PAYMENT_METHOD_CASH                                                                                                           is_cash IN ('Y', 'N')
-SYS_C008276                                                                                                                      "METHOD_CODE" IS NOT NULL
-SYS_C008277                                                                                                                      "METHOD_NAME" IS NOT NULL
-SYS_C008278                                                                                                                      "IS_CASH" IS NOT NULL
+    WHEN DUP_VAL_ON_INDEX THEN
+        RAISE_APPLICATION_ERROR(-20027, 'Duplicate payment ID.');
 
-9 rows selected.
+    WHEN VALUE_ERROR THEN
+        RAISE_APPLICATION_ERROR(-20028,
+            'Invalid value supplied for the payment.');
 
-SQL>
-SQL> -- =====================================================
-SQL> -- File: 03_test_pr_record_payment.sql
-SQL> -- Student Name: Queen Ineza
-SQL> -- Student ID: 29354
-SQL> -- Group: [YOUR GROUP]
-SQL> -- Project: Restaurant Order and Sales Tracking System
-SQL> -- Phase V: PL/SQL Development
-SQL> -- Description: Tests payment recording and rollback
-SQL> -- =====================================================
-SQL>
-SQL> SET SERVEROUTPUT ON;
-SQL>
-SQL> DECLARE
-  2      v_result       VARCHAR2(300);
-  3      v_paid_amount  ORDERS.AMOUNT_PAID%TYPE;
-  4      v_order_total  ORDERS.TOTAL_AMOUNT%TYPE;
-  5      v_payment_count NUMBER;
-  6  BEGIN
-  7      -- 1. Create temporary outlet
-  8      INSERT INTO OUTLET (
-  9          OUTLET_CODE, OUTLET_NAME, CITY, OPENING_DATE, IS_ACTIVE
- 10      )
- 11      VALUES (
- 12          'TEST29354', 'Phase V Test Outlet',
- 13          'Kigali', SYSDATE, 'Y'
- 14      );
- 15
- 16      -- 2. Create temporary payment method
- 17      INSERT INTO PAYMENT_METHOD (
- 18          METHOD_CODE, METHOD_NAME, IS_CASH
- 19      )
- 20      VALUES ('CASH', 'Cash Payment', 'Y');
- 21
- 22      -- 3. Create a temporary order with a total of 60,000
- 23      INSERT INTO ORDERS (
- 24          ORDER_ID, ORDER_NO, OUTLET_CODE, STAFF_ID,
- 25          ORDERED_AT, STATUS, NET_AMOUNT, TAX_AMOUNT,
- 26          TOTAL_AMOUNT, AMOUNT_PAID, LOYALTY_USED
- 27      )
- 28      VALUES (
- 29          90001, 'TEST-90001', 'TEST29354', NULL,
- 30          SYSTIMESTAMP, 'OPEN', 60000, 0,
- 31          60000, 0, 'N'
- 32      );
- 33
- 34      -- 4. Record payment
- 35      PR_RECORD_PAYMENT(
- 36          p_payment_id  => 90001,
- 37          p_order_id    => 90001,
- 38          p_method_code => 'CASH',
- 39          p_amount      => 30000,
- 40          p_status      => 'SETTLED',
- 41          p_result      => v_result
- 42      );
- 43
- 44      DBMS_OUTPUT.PUT_LINE(v_result);
- 45
- 46      -- 5. Verify updated order balance
- 47      SELECT AMOUNT_PAID, TOTAL_AMOUNT
- 48      INTO v_paid_amount, v_order_total
- 49      FROM ORDERS
- 50      WHERE ORDER_ID = 90001;
- 51
- 52      DBMS_OUTPUT.PUT_LINE('Order total: ' || v_order_total);
- 53      DBMS_OUTPUT.PUT_LINE('Amount paid: ' || v_paid_amount);
- 54      DBMS_OUTPUT.PUT_LINE('Remaining balance: '
- 55                           || (v_order_total - v_paid_amount));
- 56
- 57      -- 6. Verify payment record
- 58      SELECT COUNT(*)
- 59      INTO v_payment_count
- 60      FROM PAYMENT
- 61      WHERE PAYMENT_ID = 90001
- 62      AND STATUS = 'SETTLED';
- 63
- 64      DBMS_OUTPUT.PUT_LINE('Settled payment records: '
- 65                           || v_payment_count);
- 66
- 67      -- 7. Roll back all temporary test data
- 68      ROLLBACK;
- 69
- 70      DBMS_OUTPUT.PUT_LINE('ROLLBACK successful. Test data removed.');
- 71
- 72  EXCEPTION
- 73      WHEN OTHERS THEN
- 74          ROLLBACK;
- 75          DBMS_OUTPUT.PUT_LINE('TEST FAILED: ' || SQLERRM);
- 76          RAISE;
- 77  END;
- 78  /
-Payment recorded successfully. Amount paid: 30000
-Order total: 60000
-Amount paid: 30000
-Remaining balance: 30000
-Settled payment records: 1
-ROLLBACK successful. Test data removed.
+    WHEN OTHERS THEN
+        RAISE;
+END PR_RECORD_PAYMENT;
+/
 
-PL/SQL procedure successfully completed.
-
-SQL>
+SHOW ERRORS PROCEDURE PR_RECORD_PAYMENT;

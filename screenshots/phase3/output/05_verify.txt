@@ -1,0 +1,67 @@
+﻿C:\Users\arois\Qn\repo> sqlplus / as sysdba
+SQL> @database/setup/05_verify.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+CDB$ROOT                       SYS            2026-12-12 17:31 SAT
+
+
+VERIFIED_AT
+-------------------
+2026-12-12 17:31:25
+
+
+    CON_ID NAME                             OPEN_MODE
+---------- -------------------------------- ----------
+         4 C_29354_QUEEN_RESTAURANT_DB      READ WRITE
+
+
+CON_NAME                                                                                                                         STATE
+-------------------------------------------------------------------------------------------------------------------------------- --------------
+XEPDB1                                                                                                                           OPEN
+C_29354_QUEEN_RESTAURANT_DB                                                                                                      OPEN
+
+
+CDB_NAME  LOG_MODE
+--------- ------------
+XE        ARCHIVELOG
+
+
+Session altered.
+
+
+CON_NAME
+------------------------------
+C_29354_QUEEN_RESTAURANT_DB
+
+USERNAME       ACCOUNT_STATUS                   DEFAULT_TABLESPACE       TEMPORARY_TABLESPACE
+-------------- -------------------------------- ------------------------ ------------------------
+QUEEN_ADMIN    OPEN                             QUEEN_RESTAURANT_DATA    QUEEN_RESTAURANT_TEMP
+
+
+GRANTEE
+--------------------------------------------------------------------------------------------------------------------------------
+GRANTED_ROLE
+--------------------------------------------------------------------------------------------------------------------------------
+QUEEN_ADMIN
+DBA
+
+
+
+TABLESPACE_NAME                QUOTA
+------------------------------ ----------------------------------------
+QUEEN_RESTAURANT_DATA          UNLIMITED
+QUEEN_RESTAURANT_IDX           UNLIMITED
+
+
+TABLESPACE_NAME             SIZE_MB AUT    NEXT_MB     MAX_MB
+------------------------ ---------- --- ---------- ----------
+QUEEN_RESTAURANT_DATA           100 YES         10       1024
+QUEEN_RESTAURANT_IDX             50 YES         10        500
+QUEEN_RESTAURANT_TEMP            50 YES         10        500
+
+
+EM_HTTPS_PORT
+-------------
+         5554
+

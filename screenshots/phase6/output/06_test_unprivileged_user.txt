@@ -1,0 +1,39 @@
+C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase6/06_test_unprivileged_user.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 18:20 SAT
+
+
+WHO
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ROSTS_CASHIER
+
+
+READABLE_ROWS
+-------------
+            6
+
+PASS INSERT orders: ORA-00942: table or view does not exist
+PASS UPDATE menu_item: ORA-00942: table or view does not exist
+PASS DELETE payment: ORA-00942: table or view does not exist
+PASS enable bypass: ORA-06550: line 1, column 7:
+PLS-00201: identifier 'QUEEN_ADMIN.PKG_DML_GUARD' must be declared
+PASS read HOLIDAYS: ORA-00942: table or view does not exist
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PRIVILEGE
+----------------------------------------
+CREATE SESSION
+
+
+ROLE
+--------------------------------------------------------------------------------------------------------------------------------
+ROSTS_CLERK
+

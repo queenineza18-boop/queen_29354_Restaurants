@@ -1,0 +1,15 @@
+Order totals updated successfully.
+Net amount: 9009.009
+Tax amount: 990.991
+Total amount: 10000
+Setup: order total = 10000
+T3.1 Payment recorded successfully. Amount paid: 5000 | status=OPEN
+T3.2 Payment recorded successfully. Amount paid: 10000 | status=PAID balance=0
+T3.3 Payment recorded successfully. Amount paid: 10000
+T3.4 ORA-20025: Payment of 1000 exceeds the balance of 0.
+T3.5 ORA-20023: Unknown payment method: BITCOIN
+T3.6 ORA-20021: Payment amount must be greater than zero.
+T3.7 ORA-20026: Order was not found.
+
+PL/SQL procedure successfully completed.
+

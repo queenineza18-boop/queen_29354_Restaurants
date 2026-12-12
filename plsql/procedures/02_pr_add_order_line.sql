@@ -1,12 +1,13 @@
-
 -- =====================================================
 -- File: 02_pr_add_order_line.sql
 -- Student Name: Queen Ineza
 -- Student ID: 29354
--- Group: [YOUR GROUP]
--- Project: Restaurant Order and Sales Tracking System
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
 -- Phase V: PL/SQL Development
--- Description: Adds a menu item to an existing order
+-- Description: Adds a menu item to an existing OPEN order, copying the
+--              current tax-inclusive price. COMMIT is left to the caller.
 -- =====================================================
 
 CREATE OR REPLACE PROCEDURE PR_ADD_ORDER_LINE (
@@ -111,75 +112,5 @@ END PR_ADD_ORDER_LINE;
 
 SHOW ERRORS PROCEDURE PR_ADD_ORDER_LINE;
 
-
-
-
-SET SERVEROUTPUT ON;
-
-DECLARE
-    v_result       VARCHAR2(200);
-    v_line_total   ORDER_LINE.LINE_TOTAL%TYPE;
-BEGIN
-    -- Create temporary test outlet
-    INSERT INTO OUTLET (
-        OUTLET_CODE,
-        OUTLET_NAME,
-        CITY,
-        OPENING_DATE,
-        IS_ACTIVE
-    )
-    VALUES (
-        'TEST29354',
-        'Phase V Test Outlet 29354',
-        'Kigali',
-        SYSDATE,
-        'Y'
-    );
-
-    -- Create test order
-    PR_CREATE_ORDER(
-        p_order_id     => 90001,
-        p_order_no     => 'TEST-90001',
-        p_outlet_code  => 'TEST29354',
-        p_staff_id     => NULL,
-        p_status       => 'OPEN',
-        p_loyalty_used => 'N',
-        p_result       => v_result
-    );
-
-    DBMS_OUTPUT.PUT_LINE(v_result);
-
-    -- Add Vanilla Latte (menu item 89)
-    PR_ADD_ORDER_LINE(
-        p_order_line_id => 90001,
-        p_order_id      => 90001,
-        p_menu_item_id  => 89,
-        p_line_no       => 1,
-        p_quantity      => 2,
-        p_result        => v_result
-    );
-
-    DBMS_OUTPUT.PUT_LINE(v_result);
-
-    -- Verify calculated line total
-    SELECT LINE_TOTAL
-    INTO v_line_total
-    FROM ORDER_LINE
-    WHERE ORDER_LINE_ID = 90001;
-
-    DBMS_OUTPUT.PUT_LINE(
-        'Verified line total: ' || TO_CHAR(v_line_total)
-    );
-
-    -- Undo all temporary test data
-    ROLLBACK;
-
-EXCEPTION
-    WHEN OTHERS THEN
-        ROLLBACK;
-        DBMS_OUTPUT.PUT_LINE('Test failed: ' || SQLERRM);
-        RAISE;
-END;
-/
-
-
+-- The test block that used to follow here (it used menu item 89, but
+-- menu_item_id starts at 1000) now lives in tests/phase5/02_test_pr_add_order_line.sql

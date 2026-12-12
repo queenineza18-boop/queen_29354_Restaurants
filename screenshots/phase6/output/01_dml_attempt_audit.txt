@@ -1,0 +1,176 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @queries/01_dml_attempt_audit.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:33 SAT
+
+
+Session altered.
+
+
+DB_USER        ATTEMPT_D     DENIED
+-------------- --------- ----------
+QUEEN_ADMIN    12-DEC-26         57
+
+
+ATTEMPT_ID ATTEMPTED_AT                                                                DB_USER
+---------- --------------------------------------------------------------------------- --------------
+OS_USER                                                                                                                          TABLE_NAME                     OPERATION  RESULT
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------ ---------- ----------
+MESSAGE
+--------------------------------------------------------------------------------
+       247 12-DEC-26 05.33.25.460000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDERS                         INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       246 12-DEC-26 05.33.25.454000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ALL_PROTECTED                  CONFIG     BYPASSED
+Bulk-load bypass OFF
+
+       245 12-DEC-26 05.33.25.428000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ALL_PROTECTED                  CONFIG     BYPASSED
+Bulk-load bypass ON: Phase VI test 04
+
+       244 12-DEC-26 05.33.18.805000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDERS                         INSERT     DENIED
+HOLIDAY: 02-JAN-2027 is Day after New Year's Day (public holiday in the upcoming
+ month JAN-2027)
+
+       243 12-DEC-26 05.33.14.855000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       PAYMENT                        INSERT     ALLOWED
+Weekend, not an upcoming-month holiday
+
+       242 12-DEC-26 05.33.14.853000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDER_LINE                     INSERT     ALLOWED
+2 row(s) in 1 order(s): 100636
+
+       241 12-DEC-26 05.33.14.850000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDERS                         INSERT     ALLOWED
+Weekend, not an upcoming-month holiday
+
+       240 12-DEC-26 05.33.05.679000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       MENU_ITEM                      DELETE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       239 12-DEC-26 05.33.05.675000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       MENU_ITEM                      UPDATE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       238 12-DEC-26 05.33.05.672000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       MENU_ITEM                      INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       237 12-DEC-26 05.33.05.663000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       PAYMENT                        DELETE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       236 12-DEC-26 05.33.05.661000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       PAYMENT                        UPDATE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       235 12-DEC-26 05.33.05.658000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       PAYMENT                        INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       234 12-DEC-26 05.33.05.652000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDER_LINE                     DELETE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       233 12-DEC-26 05.33.05.648000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDER_LINE                     UPDATE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       232 12-DEC-26 05.33.05.646000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDER_LINE                     INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       231 12-DEC-26 05.33.05.644000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDERS                         DELETE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       230 12-DEC-26 05.33.05.636000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDERS                         UPDATE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       229 12-DEC-26 05.33.05.634000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDERS                         INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+       228 12-DEC-26 05.33.01.717000 PM                                                QUEEN_ADMIN
+AROI\arois                                                                                                                       ORDER_LINE                     INSERT     ALLOWED
+1 row(s) in 1 order(s): 9900001
+
+
+20 rows selected.
+
+
+TABLE_NAME                     OPERATION     ALLOWED     DENIED   BYPASSED
+------------------------------ ---------- ---------- ---------- ----------
+ALL_PROTECTED                  CONFIG              0          0          8
+MENU_ITEM                      DELETE              0          4          0
+MENU_ITEM                      INSERT              2          4          0
+MENU_ITEM                      UPDATE              2          7          0
+ORDERS                         DELETE              2          4          0
+ORDERS                         INSERT             32         12          0
+ORDERS                         UPDATE             66          4          0
+ORDER_LINE                     DELETE              3          4          0
+ORDER_LINE                     INSERT             29          3          0
+ORDER_LINE                     UPDATE              0          4          0
+PAYMENT                        DELETE              1          4          0
+PAYMENT                        INSERT             12          3          0
+PAYMENT                        UPDATE              0          4          0
+
+13 rows selected.
+
+
+REASON
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ATTEMPTS
+----------
+WEEKDAY
+        53
+
+HOLIDAY
+         4
+
+
+
+DB_USER         DENIED_7D LAST_TRY
+-------------- ---------- ---------------------------------------------------------------------------
+QUEEN_ADMIN            57 12-DEC-26 05.33.25.460000 PM
+
+
+ATTEMPTED_AT                                                                DB_USER        RESULT     MESSAGE
+--------------------------------------------------------------------------- -------------- ---------- --------------------------------------------------------------------------------
+12-DEC-26 05.33.25.454000 PM                                                QUEEN_ADMIN    BYPASSED   Bulk-load bypass OFF
+12-DEC-26 05.33.25.428000 PM                                                QUEEN_ADMIN    BYPASSED   Bulk-load bypass ON: Phase VI test 04
+12-DEC-26 05.05.47.505000 PM                                                QUEEN_ADMIN    BYPASSED   Bulk-load bypass OFF
+12-DEC-26 05.05.47.503000 PM                                                QUEEN_ADMIN    BYPASSED   Bulk-load bypass ON: Phase VI test 04
+12-DEC-26 05.05.23.004000 PM                                                QUEEN_ADMIN    BYPASSED   Bulk-load bypass OFF
+12-DEC-26 05.05.23.002000 PM                                                QUEEN_ADMIN    BYPASSED   Bulk-load bypass ON: Phase VI test 04
+12-DEC-26 05.04.56.134000 PM                                                QUEEN_ADMIN    BYPASSED   Bulk-load bypass OFF
+12-DEC-26 05.04.56.127000 PM                                                QUEEN_ADMIN    BYPASSED   Bulk-load bypass ON: Phase VI test 04
+
+8 rows selected.
+
+
+HOLIDAY_D DY           HOLIDAY_NAME                                                                     I
+--------- ------------ -------------------------------------------------------------------------------- -
+01-JAN-27 FRI          New Year's Day                                                                   Y
+02-JAN-27 SAT          Day after New Year's Day                                                         Y
+
+
+HOLIDAY_D HOLIDAY_NAME
+--------- --------------------------------------------------------------------------------
+20-MAR-26 Eid al-Fitr (estimate)
+03-APR-26 Good Friday
+06-APR-26 Easter Monday
+27-MAY-26 Eid al-Adha (estimate)
+10-MAR-27 Eid al-Fitr (estimate)
+26-MAR-27 Good Friday
+29-MAR-27 Easter Monday
+17-MAY-27 Eid al-Adha (estimate)
+
+8 rows selected.
+

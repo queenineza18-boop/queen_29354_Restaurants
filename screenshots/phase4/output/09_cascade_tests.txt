@@ -1,0 +1,88 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/09_cascade_tests.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:31 SAT
+
+
+Session altered.
+
+
+PDB                            USER
+------------------------------ --------------------------------------------------------------------------------------------------------------------------------
+SYSTIMESTAMP
+---------------------------------------------------------------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN
+12-DEC-26 05.31.59.366000 PM +02:00
+
+
+1 row selected.
+
+
+1 row created.
+
+
+2 rows created.
+
+
+LINES_BEFORE
+------------
+           2
+
+1 row selected.
+
+
+1 row deleted.
+
+
+1 row created.
+
+
+3 rows updated.
+
+
+  ORDER_ID   STAFF_ID
+---------- ----------
+         1        900
+         2        900
+         3        900
+
+3 rows selected.
+
+
+1 row deleted.
+
+
+PAYMENTS_ON_ORDER_1
+-------------------
+                  1
+
+1 row selected.
+
+
+Rollback complete.
+
+
+CONSTRAINT_NAME                  CHILD                  PARENT           DELETE_RU
+-------------------------------- ---------------------- ---------------- ---------
+FK_MENU_ITEM_INGREDIENT_ITEM     MENU_ITEM_INGREDIENT   MENU_ITEM        CASCADE
+FK_ORDER_LINE_ORDER              ORDER_LINE             ORDERS           CASCADE
+FK_ORDER_PROMOTION_ORDER         ORDER_PROMOTION        ORDERS           CASCADE
+FK_PRICE_HISTORY_ITEM            PRICE_HISTORY          MENU_ITEM        CASCADE
+FK_MENU_ITEM_CATEGORY            MENU_ITEM              MENU_CATEGORY    NO ACTION
+FK_MENU_ITEM_INGREDIENT_INGREDIE MENU_ITEM_INGREDIENT   INGREDIENT       NO ACTION
+NT
+
+FK_ORDERS_OUTLET                 ORDERS                 OUTLET           NO ACTION
+FK_ORDER_LINE_MENU_ITEM          ORDER_LINE             MENU_ITEM        NO ACTION
+FK_ORDER_PROMOTION_PROMOTION     ORDER_PROMOTION        PROMOTION        NO ACTION
+FK_PAYMENT_METHOD                PAYMENT                PAYMENT_METHOD   NO ACTION
+FK_PAYMENT_ORDER                 PAYMENT                ORDERS           NO ACTION
+FK_STAFF_OUTLET                  STAFF                  OUTLET           NO ACTION
+FK_STOCK_MOVEMENT_INGREDIENT     STOCK_MOVEMENT         INGREDIENT       NO ACTION
+FK_ORDERS_STAFF                  ORDERS                 STAFF            SET NULL
+FK_STOCK_MOVEMENT_ORDER          STOCK_MOVEMENT         ORDERS           SET NULL
+
+15 rows selected.
+

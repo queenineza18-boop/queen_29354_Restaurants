@@ -1,0 +1,33 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase5/04_test_recalc_and_functions.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:32 SAT
+
+Order totals updated successfully.
+Net amount: 9009.009
+Tax amount: 990.991
+Total amount: 10000
+T4.1 total=10000 net=9009.009 tax=990.991 sum_ok=Y
+Order totals updated successfully.
+Net amount: 0
+Tax amount: 0
+Total amount: 0
+T4.2 empty order total=0 items=0
+T4.3 ORA-20031: Tax rate must be between 0 and 1.
+T4.4 ORA-20032: Only open orders can have their totals recalculated.
+T4.5a 2279.279
+T4.5b 0
+T4.5c ORA-20101: Net amount cannot be negative or null.
+T4.6a 0
+T4.6b 10000
+T4.6c ORA-20113: Order was not found.
+T4.7a 1
+T4.7b ORA-20121: Order ID is required.
+T4.8a 1
+T4.8b 0
+T4.8c ORA-20132: Order was not found.
+
+PL/SQL procedure successfully completed.
+

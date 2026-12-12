@@ -1,12 +1,13 @@
-
 -- =====================================================
 -- File: 01_pr_create_order.sql
 -- Student Name: Queen Ineza
 -- Student ID: 29354
--- Group: [YOUR GROUP]
--- Project: Restaurant Order and Sales Tracking System
+-- Group: C
+-- Project: Restaurant Order and Sales Tracking System (ROSTS)
+-- PDB: C_29354_QUEEN_RESTAURANT_DB   Schema: QUEEN_ADMIN
 -- Phase V: PL/SQL Development
--- Description: Creates a new restaurant order
+-- Description: Creates a new restaurant order header (totals start at 0).
+--              COMMIT is left to the caller (see plsql/README.md Q5).
 -- =====================================================
 
 CREATE OR REPLACE PROCEDURE PR_CREATE_ORDER (

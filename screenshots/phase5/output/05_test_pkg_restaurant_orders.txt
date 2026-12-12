@@ -1,0 +1,24 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase5/05_test_pkg_restaurant_orders.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:32 SAT
+
+T5.1 Order item added successfully. Line total: 15000, order total: 15000
+T5.2 balance=15000
+T5.3 Payment recorded successfully. Amount paid: 15000 | fully_paid=1 audit_rows=1
+T5.4 ORA-20012: Items can only be added to open orders.
+T5.5 gc_tax_rate=.11
+
+PL/SQL procedure successfully completed.
+
+    PKG_RESTAURANT_ORDERS.lock_open_order(9900001, v_row);
+                          *
+ERROR at line 4:
+ORA-06550: line 4, column 27:
+PLS-00302: component 'LOCK_OPEN_ORDER' must be declared
+ORA-06550: line 4, column 5:
+PL/SQL: Statement ignored
+
+

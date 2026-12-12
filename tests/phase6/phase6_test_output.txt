@@ -1,0 +1,611 @@
+SQL> SET SERVEROUTPUT ON
+SQL> ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
+
+Session altered.
+
+SQL> EXEC pkg_dml_guard.clear_test_date
+
+PL/SQL procedure successfully completed.
+
+SQL> EXEC pkg_dml_guard.disable_bulk_load
+
+PL/SQL procedure successfully completed.
+
+SQL> EXEC pkg_dml_guard.set_test_date(DATE '2026-12-16', DATE '2026-12-15')
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> DECLARE
+  2  	 v_before  NUMBER;
+  3  	 v_after   NUMBER;
+  4  	 v_pass    PLS_INTEGER := 0;
+  5  	 v_fail    PLS_INTEGER := 0;
+  6  	 PROCEDURE expect_denied (p_label IN VARCHAR2, p_sql IN VARCHAR2) IS
+  7  	 BEGIN
+  8  	     EXECUTE IMMEDIATE p_sql;
+  9  	     v_fail := v_fail + 1;
+ 10  	     DBMS_OUTPUT.PUT_LINE('FAIL ' || p_label || ': statement was allowed');
+ 11  	 EXCEPTION
+ 12  	     WHEN OTHERS THEN
+ 13  		 IF SQLCODE = -20501 THEN
+ 14  		     v_pass := v_pass + 1;
+ 15  		     DBMS_OUTPUT.PUT_LINE('PASS ' || p_label || ': ' || SQLERRM);
+ 16  		 ELSE
+ 17  		     v_fail := v_fail + 1;
+ 18  		     DBMS_OUTPUT.PUT_LINE('FAIL ' || p_label || ': wrong error ' || SQLERRM);
+ 19  		 END IF;
+ 20  	 END;
+ 21  BEGIN
+ 22  	 SELECT COUNT(*) INTO v_before FROM dml_attempt_log WHERE result = 'DENIED';
+ 23  
+ 24  	 expect_denied('ORDERS insert',
+ 25  	   q'[INSERT INTO orders (order_no, outlet_code, ordered_at)
+ 26  	      SELECT 'T6-WD-1', MIN(outlet_code), SYSTIMESTAMP FROM outlet]');
+ 27  	 expect_denied('ORDERS update',     'UPDATE orders SET loyalty_used = loyalty_used WHERE ROWNUM = 1');
+ 28  	 expect_denied('ORDERS delete',     'DELETE FROM orders WHERE order_id = -1');
+ 29  	 expect_denied('ORDER_LINE insert',
+ 30  	   q'[INSERT INTO order_line (order_id, menu_item_id, line_no, quantity, unit_price, line_total)
+ 31  	      SELECT (SELECT MIN(order_id) FROM orders), (SELECT MIN(menu_item_id) FROM menu_item), 999, 1, 0, 0 FROM dual]');
+ 32  	 expect_denied('ORDER_LINE update', 'UPDATE order_line SET quantity = quantity WHERE ROWNUM = 1');
+ 33  	 expect_denied('ORDER_LINE delete', 'DELETE FROM order_line WHERE order_line_id = -1');
+ 34  	 expect_denied('PAYMENT insert',
+ 35  	   q'[INSERT INTO payment (order_id, method_code, amount)
+ 36  	      SELECT (SELECT MIN(order_id) FROM orders), (SELECT MIN(method_code) FROM payment_method), 1 FROM dual]');
+ 37  	 expect_denied('PAYMENT update',    'UPDATE payment SET status = status WHERE ROWNUM = 1');
+ 38  	 expect_denied('PAYMENT delete',    'DELETE FROM payment WHERE payment_id = -1');
+ 39  	 expect_denied('MENU_ITEM insert',
+ 40  	   q'[INSERT INTO menu_item (category_id, item_name, unit_price)
+ 41  	      SELECT MIN(category_id), 'T6 test item', 100 FROM menu_category]');
+ 42  	 expect_denied('MENU_ITEM update',  'UPDATE menu_item SET unit_price = unit_price WHERE ROWNUM = 1');
+ 43  	 expect_denied('MENU_ITEM delete',  'DELETE FROM menu_item WHERE menu_item_id = -1');
+ 44  
+ 45  	 SELECT COUNT(*) INTO v_after FROM dml_attempt_log WHERE result = 'DENIED';
+ 46  	 IF v_after - v_before = 12 THEN
+ 47  	     v_pass := v_pass + 1;
+ 48  	     DBMS_OUTPUT.PUT_LINE('PASS 12 DENIED rows logged (autonomous transaction)');
+ 49  	 ELSE
+ 50  	     v_fail := v_fail + 1;
+ 51  	     DBMS_OUTPUT.PUT_LINE('FAIL expected 12 new DENIED rows, got ' || (v_after - v_before));
+ 52  	 END IF;
+ 53  	 DBMS_OUTPUT.PUT_LINE('RESULT: ' || v_pass || ' passed, ' || v_fail || ' failed');
+ 54  END;
+ 55  /
+PASS ORDERS insert: ORA-20501: INSERT on ORDERS denied for QUEEN_ADMIN. WEEKDAY:
+WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends    
+that are not public holidays of the upcoming month.                             
+PASS ORDERS update: ORA-20501: UPDATE on ORDERS denied for QUEEN_ADMIN. WEEKDAY:
+WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends    
+that are not public holidays of the upcoming month.                             
+PASS ORDERS delete: ORA-20501: DELETE on ORDERS denied for QUEEN_ADMIN. WEEKDAY:
+WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends    
+that are not public holidays of the upcoming month.                             
+PASS ORDER_LINE insert: ORA-20501: INSERT on ORDER_LINE denied for QUEEN_ADMIN. 
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS ORDER_LINE update: ORA-20501: UPDATE on ORDER_LINE denied for QUEEN_ADMIN. 
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS ORDER_LINE delete: ORA-20501: DELETE on ORDER_LINE denied for QUEEN_ADMIN. 
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS PAYMENT insert: ORA-20501: INSERT on PAYMENT denied for QUEEN_ADMIN.       
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS PAYMENT update: ORA-20501: UPDATE on PAYMENT denied for QUEEN_ADMIN.       
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS PAYMENT delete: ORA-20501: DELETE on PAYMENT denied for QUEEN_ADMIN.       
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS MENU_ITEM insert: ORA-20501: INSERT on MENU_ITEM denied for QUEEN_ADMIN.   
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS MENU_ITEM update: ORA-20501: UPDATE on MENU_ITEM denied for QUEEN_ADMIN.   
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS MENU_ITEM delete: ORA-20501: DELETE on MENU_ITEM denied for QUEEN_ADMIN.   
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on    
+weekends that are not public holidays of the upcoming month.                    
+PASS 12 DENIED rows logged (autonomous transaction)                             
+RESULT: 13 passed, 0 failed                                                     
+
+PL/SQL procedure successfully completed.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> 
+SQL> -- The DENIED rows survive the ROLLBACK and show who tried what
+SQL> SELECT db_user, table_name, operation, result, SUBSTR(message,1,70) AS message
+  2    FROM dml_attempt_log ORDER BY attempt_id DESC FETCH FIRST 12 ROWS ONLY;
+
+DB_USER                                                                         
+--------------------------------------------------------------------------------
+TABLE_NAME                     OPERATION  RESULT                                
+------------------------------ ---------- ----------                            
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+QUEEN_ADMIN                                                                     
+MENU_ITEM                      DELETE     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+QUEEN_ADMIN                                                                     
+MENU_ITEM                      UPDATE     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+
+DB_USER                                                                         
+--------------------------------------------------------------------------------
+TABLE_NAME                     OPERATION  RESULT                                
+------------------------------ ---------- ----------                            
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+                                                                                
+QUEEN_ADMIN                                                                     
+MENU_ITEM                      INSERT     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+QUEEN_ADMIN                                                                     
+PAYMENT                        DELETE     DENIED                                
+
+DB_USER                                                                         
+--------------------------------------------------------------------------------
+TABLE_NAME                     OPERATION  RESULT                                
+------------------------------ ---------- ----------                            
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+QUEEN_ADMIN                                                                     
+PAYMENT                        UPDATE     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+QUEEN_ADMIN                                                                     
+
+DB_USER                                                                         
+--------------------------------------------------------------------------------
+TABLE_NAME                     OPERATION  RESULT                                
+------------------------------ ---------- ----------                            
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+PAYMENT                        INSERT     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+QUEEN_ADMIN                                                                     
+ORDER_LINE                     DELETE     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+
+DB_USER                                                                         
+--------------------------------------------------------------------------------
+TABLE_NAME                     OPERATION  RESULT                                
+------------------------------ ---------- ----------                            
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+QUEEN_ADMIN                                                                     
+ORDER_LINE                     UPDATE     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+QUEEN_ADMIN                                                                     
+ORDER_LINE                     INSERT     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+
+DB_USER                                                                         
+--------------------------------------------------------------------------------
+TABLE_NAME                     OPERATION  RESULT                                
+------------------------------ ---------- ----------                            
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+                                                                                
+QUEEN_ADMIN                                                                     
+ORDERS                         DELETE     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+QUEEN_ADMIN                                                                     
+ORDERS                         UPDATE     DENIED                                
+
+DB_USER                                                                         
+--------------------------------------------------------------------------------
+TABLE_NAME                     OPERATION  RESULT                                
+------------------------------ ---------- ----------                            
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+QUEEN_ADMIN                                                                     
+ORDERS                         INSERT     DENIED                                
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+
+12 rows selected.
+
+SQL> EXEC pkg_dml_guard.clear_test_date
+
+PL/SQL procedure successfully completed.
+
+SQL> @@02_test_weekend_allowed.sql
+SQL> -- =====================================================================
+SQL> -- File	    : tests/phase6/02_test_weekend_allowed.sql
+SQL> -- Student     : Queen Ineza	     Student ID : 29354
+SQL> -- Group	    : C
+SQL> -- Project     : Restaurant Order and Sales Tracking System (ROSTS)
+SQL> -- PDB	    : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
+SQL> -- Phase	    : VI - Triggers, Auditing, Security and Tracing
+SQL> -- Purpose     : Weekend (Sat 19-Dec-2026, no holiday): INSERT on ORDERS,
+SQL> -- 	      ORDER_LINE and PAYMENT succeeds, ALLOWED rows are logged,
+SQL> -- 	      the compound trigger logs one summary row for a 2-row
+SQL> -- 	      statement. Ends in ROLLBACK (log rows stay).
+SQL> -- Run as	    : QUEEN_ADMIN connected to the PDB
+SQL> -- =====================================================================
+SQL> SET ECHO ON
+SQL> SET SERVEROUTPUT ON
+SQL> ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
+
+Session altered.
+
+SQL> EXEC pkg_dml_guard.set_test_date(DATE '2026-12-19', DATE '2026-12-15')
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> DECLARE
+  2  	 v_order   orders.order_id%TYPE;
+  3  	 v_item    menu_item.menu_item_id%TYPE;
+  4  	 v_price   menu_item.unit_price%TYPE;
+  5  	 v_start   dml_attempt_log.attempt_id%TYPE;
+  6  	 v_allowed NUMBER;
+  7  	 v_ol_msg  dml_attempt_log.message%TYPE;
+  8  	 v_outlet  outlet.outlet_code%TYPE;
+  9  BEGIN
+ 10  	 SELECT NVL(MAX(attempt_id),0) INTO v_start FROM dml_attempt_log;
+ 11  	 SELECT menu_item_id, unit_price INTO v_item, v_price
+ 12  	   FROM menu_item ORDER BY menu_item_id FETCH FIRST 1 ROW ONLY;
+ 13  
+ 14  	 SELECT MIN(outlet_code) INTO v_outlet FROM outlet;
+ 15  	 INSERT INTO orders (order_no, outlet_code, ordered_at, status)
+ 16  	 VALUES ('T6-WE-1', v_outlet, SYSTIMESTAMP, 'OPEN')
+ 17  	 RETURNING order_id INTO v_order;
+ 18  
+ 19  	 -- one statement, two rows -> one compound-trigger summary row
+ 20  	 INSERT INTO order_line (order_id, menu_item_id, line_no, quantity, unit_price, line_total)
+ 21  	 SELECT v_order, v_item, LEVEL, 1, v_price, v_price FROM dual CONNECT BY LEVEL <= 2;
+ 22  
+ 23  	 INSERT INTO payment (order_id, method_code, amount)
+ 24  	 SELECT v_order, MIN(method_code), v_price * 2 FROM payment_method;
+ 25  
+ 26  	 DBMS_OUTPUT.PUT_LINE('PASS weekend INSERTs accepted, order_id ' || v_order);
+ 27  
+ 28  	 SELECT COUNT(*) INTO v_allowed FROM dml_attempt_log
+ 29  	  WHERE attempt_id > v_start AND result = 'ALLOWED'
+ 30  	    AND db_user = SYS_CONTEXT('USERENV','SESSION_USER');
+ 31  	 DBMS_OUTPUT.PUT_LINE(CASE WHEN v_allowed = 3 THEN 'PASS' ELSE 'FAIL' END
+ 32  			      || ' ALLOWED rows logged: ' || v_allowed || ' (expected 3)');
+ 33  
+ 34  	 SELECT message INTO v_ol_msg FROM dml_attempt_log
+ 35  	  WHERE attempt_id > v_start AND table_name = 'ORDER_LINE';
+ 36  	 DBMS_OUTPUT.PUT_LINE(CASE WHEN v_ol_msg LIKE '2 row(s) in 1 order(s)%' THEN 'PASS' ELSE 'FAIL' END
+ 37  			      || ' compound summary: ' || v_ol_msg);
+ 38  EXCEPTION
+ 39  	 WHEN OTHERS THEN
+ 40  	     DBMS_OUTPUT.PUT_LINE('FAIL weekend DML refused: ' || SQLERRM);
+ 41  END;
+ 42  /
+PASS weekend INSERTs accepted, order_id 100565                                  
+PASS ALLOWED rows logged: 3 (expected 3)                                        
+PASS compound summary: 2 row(s) in 1 order(s): 100565                           
+
+PL/SQL procedure successfully completed.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> EXEC pkg_dml_guard.clear_test_date
+
+PL/SQL procedure successfully completed.
+
+SQL> @@03_test_holiday_denied.sql
+SQL> -- =====================================================================
+SQL> -- File	    : tests/phase6/03_test_holiday_denied.sql
+SQL> -- Student     : Queen Ineza	     Student ID : 29354
+SQL> -- Group	    : C
+SQL> -- Project     : Restaurant Order and Sales Tracking System (ROSTS)
+SQL> -- PDB	    : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
+SQL> -- Phase	    : VI - Triggers, Auditing, Security and Tracing
+SQL> -- Purpose     : Holiday: Sat 02-Jan-2027 is a weekend day but a public holiday
+SQL> -- 	      in the upcoming month of 15-Dec-2026 (Dec->Jan crossing),
+SQL> -- 	      so INSERT is denied with -20502. Also shows that a
+SQL> -- 	      holiday of the CURRENT month (Sat 26-Dec-2026) is not
+SQL> -- 	      blocked by the holiday rule. Ends in ROLLBACK.
+SQL> -- Run as	    : QUEEN_ADMIN connected to the PDB
+SQL> -- =====================================================================
+SQL> SET ECHO ON
+SQL> SET SERVEROUTPUT ON
+SQL> ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
+
+Session altered.
+
+SQL> 
+SQL> -- Function alone (no data changed)
+SQL> SELECT NVL(fn_is_restricted_day(DATE '2027-01-02', DATE '2026-12-15'),'ALLOWED') AS jan_02_2027,
+  2  	    NVL(fn_is_restricted_day(DATE '2026-12-26', DATE '2026-12-15'),'ALLOWED') AS dec_26_2026
+  3    FROM dual;
+
+JAN_02_2027                                                                     
+--------------------------------------------------------------------------------
+DEC_26_2026                                                                     
+--------------------------------------------------------------------------------
+HOLIDAY: 02-JAN-2027 is Day after New Year's Day (public holiday in the upcoming
+ month JAN-2027)                                                                
+ALLOWED                                                                         
+                                                                                
+
+SQL> 
+SQL> EXEC pkg_dml_guard.set_test_date(DATE '2027-01-02', DATE '2026-12-15')
+
+PL/SQL procedure successfully completed.
+
+SQL> BEGIN
+  2  	 INSERT INTO orders (order_no, outlet_code, ordered_at)
+  3  	 SELECT 'T6-HOL-1', MIN(outlet_code), SYSTIMESTAMP FROM outlet;
+  4  	 DBMS_OUTPUT.PUT_LINE('FAIL holiday INSERT was allowed');
+  5  EXCEPTION
+  6  	 WHEN OTHERS THEN
+  7  	     DBMS_OUTPUT.PUT_LINE(CASE WHEN SQLCODE = -20502 THEN 'PASS ' ELSE 'FAIL ' END || SQLERRM);
+  8  END;
+  9  /
+PASS ORA-20502: INSERT on ORDERS denied for QUEEN_ADMIN. HOLIDAY: 02-JAN-2027 is
+Day after New Year's Day (public holiday in the upcoming month JAN-2027).       
+Changes are allowed only on weekends that are not public holidays of the        
+upcoming month.
+ORA-06512: at "QUEEN_ADMIN.PKG_DML_GUARD", line 85
+ORA-06512: at
+"QUEEN_ADMIN.TRG_ORDERS_DML_GUARD", line 3
+ORA-04088: error during execution of 
+trigger 'QUEEN_ADMIN.TRG_ORDERS_DML_GUARD'                                      
+
+PL/SQL procedure successfully completed.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> 
+SQL> SELECT db_user, rule_date, table_name, operation, result, message
+  2    FROM dml_attempt_log ORDER BY attempt_id DESC FETCH FIRST 1 ROW ONLY;
+
+DB_USER                                                                         
+--------------------------------------------------------------------------------
+RULE_DATE TABLE_NAME                     OPERATION  RESULT                      
+--------- ------------------------------ ---------- ----------                  
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+QUEEN_ADMIN                                                                     
+02-JAN-27 ORDERS                         INSERT     DENIED                      
+HOLIDAY: 02-JAN-2027 is Day after New Year's Day (public holiday in the upcoming
+ month JAN-2027)                                                                
+                                                                                
+
+SQL> EXEC pkg_dml_guard.clear_test_date
+
+PL/SQL procedure successfully completed.
+
+SQL> @@04_test_bypass_and_override.sql
+SQL> -- =====================================================================
+SQL> -- File	    : tests/phase6/04_test_bypass_and_override.sql
+SQL> -- Student     : Queen Ineza	     Student ID : 29354
+SQL> -- Group	    : C
+SQL> -- Project     : Restaurant Order and Sales Tracking System (ROSTS)
+SQL> -- PDB	    : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
+SQL> -- Phase	    : VI - Triggers, Auditing, Security and Tracing
+SQL> -- Purpose     : Bulk-load bypass: with the flag ON a weekday INSERT passes;
+SQL> -- 	      after OFF it is denied again. Ends in ROLLBACK.
+SQL> -- Run as	    : QUEEN_ADMIN connected to the PDB
+SQL> -- =====================================================================
+SQL> SET ECHO ON
+SQL> SET SERVEROUTPUT ON
+SQL> ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
+
+Session altered.
+
+SQL> EXEC pkg_dml_guard.set_test_date(DATE '2026-12-16', DATE '2026-12-15')
+
+PL/SQL procedure successfully completed.
+
+SQL> EXEC pkg_dml_guard.enable_bulk_load('Phase VI test 04')
+
+PL/SQL procedure successfully completed.
+
+SQL> BEGIN
+  2  	 INSERT INTO orders (order_no, outlet_code, ordered_at)
+  3  	 SELECT 'T6-BYP-1', MIN(outlet_code), SYSTIMESTAMP FROM outlet;
+  4  	 DBMS_OUTPUT.PUT_LINE('PASS bypass ON: weekday INSERT accepted');
+  5  EXCEPTION WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('FAIL bypass ON: ' || SQLERRM);
+  6  END;
+  7  /
+PASS bypass ON: weekday INSERT accepted                                         
+
+PL/SQL procedure successfully completed.
+
+SQL> EXEC pkg_dml_guard.disable_bulk_load
+
+PL/SQL procedure successfully completed.
+
+SQL> BEGIN
+  2  	 INSERT INTO orders (order_no, outlet_code, ordered_at)
+  3  	 SELECT 'T6-BYP-2', MIN(outlet_code), SYSTIMESTAMP FROM outlet;
+  4  	 DBMS_OUTPUT.PUT_LINE('FAIL bypass OFF: weekday INSERT accepted');
+  5  EXCEPTION WHEN OTHERS THEN
+  6  	 DBMS_OUTPUT.PUT_LINE(CASE WHEN SQLCODE = -20501 THEN 'PASS bypass OFF: ' ELSE 'FAIL ' END || SQLERRM);
+  7  END;
+  8  /
+PASS bypass OFF: ORA-20501: INSERT on ORDERS denied for QUEEN_ADMIN. WEEKDAY:   
+WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends    
+that are not public holidays of the upcoming month.
+ORA-06512: at               
+"QUEEN_ADMIN.PKG_DML_GUARD", line 85
+ORA-06512: at                              
+"QUEEN_ADMIN.TRG_ORDERS_DML_GUARD", line 3
+ORA-04088: error during execution of 
+trigger 'QUEEN_ADMIN.TRG_ORDERS_DML_GUARD'                                      
+
+PL/SQL procedure successfully completed.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> SELECT result, operation, message FROM dml_attempt_log ORDER BY attempt_id DESC FETCH FIRST 3 ROWS ONLY;
+
+RESULT     OPERATION                                                            
+---------- ----------                                                           
+MESSAGE                                                                         
+--------------------------------------------------------------------------------
+DENIED     INSERT                                                               
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)                                 
+                                                                                
+BYPASSED   CONFIG                                                               
+Bulk-load bypass OFF                                                            
+                                                                                
+BYPASSED   CONFIG                                                               
+Bulk-load bypass ON: Phase VI test 04                                           
+                                                                                
+
+SQL> EXEC pkg_dml_guard.clear_test_date
+
+PL/SQL procedure successfully completed.
+
+SQL> @@05_test_sql_injection.sql
+SQL> -- =====================================================================
+SQL> -- File	    : tests/phase6/05_test_sql_injection.sql
+SQL> -- Student     : Queen Ineza	     Student ID : 29354
+SQL> -- Group	    : C
+SQL> -- Project     : Restaurant Order and Sales Tracking System (ROSTS)
+SQL> -- PDB	    : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
+SQL> -- Phase	    : VI - Triggers, Auditing, Security and Tracing
+SQL> -- Purpose     : SQL injection: the attack string returns every menu item
+SQL> -- 	      through the UNSAFE function and 0 rows through the SAFE
+SQL> -- 	      one; an injected column name is rejected by DBMS_ASSERT.
+SQL> -- Run as	    : QUEEN_ADMIN connected to the PDB
+SQL> -- =====================================================================
+SQL> SET ECHO ON
+SQL> SET SERVEROUTPUT ON
+SQL> ALTER SESSION SET CURRENT_SCHEMA = QUEEN_ADMIN;
+
+Session altered.
+
+SQL> 
+SQL> DECLARE
+  2  	 c_attack CONSTANT VARCHAR2(100) := 'x'' OR ''1''=''1';    -- x' OR '1'='1
+  3  	 v_total  NUMBER;
+  4  	 v_unsafe NUMBER;
+  5  	 v_safe   NUMBER;
+  6  BEGIN
+  7  	 SELECT COUNT(*) INTO v_total FROM menu_item;
+  8  	 v_unsafe := fn_find_menu_item_unsafe(c_attack);
+  9  	 v_safe   := fn_find_menu_item_safe(c_attack);
+ 10  	 DBMS_OUTPUT.PUT_LINE('Input: ' || c_attack || ' | table rows: ' || v_total);
+ 11  	 DBMS_OUTPUT.PUT_LINE('UNSAFE returned ' || v_unsafe
+ 12  	     || CASE WHEN v_unsafe = v_total THEN '  (injection WORKED - vulnerable)' END);
+ 13  	 DBMS_OUTPUT.PUT_LINE(CASE WHEN v_safe = 0 THEN 'PASS' ELSE 'FAIL' END
+ 14  	     || ' SAFE returned ' || v_safe || ' (input treated as plain text)');
+ 15  
+ 16  	 BEGIN
+ 17  	     v_safe := fn_find_menu_item_safe('Latte', 'item_name = item_name OR 1');
+ 18  	     DBMS_OUTPUT.PUT_LINE('FAIL injected column name accepted');
+ 19  	 EXCEPTION WHEN OTHERS THEN
+ 20  	     DBMS_OUTPUT.PUT_LINE(CASE WHEN SQLCODE = -44003 THEN 'PASS ' ELSE 'FAIL ' END
+ 21  				  || 'injected column rejected: ' || SQLERRM);
+ 22  	 END;
+ 23  END;
+ 24  /
+UNSAFE SQL: SELECT COUNT(*) FROM menu_item WHERE item_name = 'x' OR '1'='1'     
+Input: x' OR '1'='1 | table rows: 96                                            
+UNSAFE returned 96  (injection WORKED - vulnerable)                             
+PASS SAFE returned 0 (input treated as plain text)                              
+PASS injected column rejected: ORA-44003: invalid SQL name                      
+
+PL/SQL procedure successfully completed.
+
+SQL> @@06_test_unprivileged_user.sql
+SQL> -- =====================================================================
+SQL> -- File	    : tests/phase6/06_test_unprivileged_user.sql
+SQL> -- Student     : Queen Ineza	     Student ID : 29354
+SQL> -- Group	    : C
+SQL> -- Project     : Restaurant Order and Sales Tracking System (ROSTS)
+SQL> -- PDB	    : C_29354_QUEEN_RESTAURANT_DB    Schema : QUEEN_ADMIN
+SQL> -- Phase	    : VI - Triggers, Auditing, Security and Tracing
+SQL> -- Purpose     : ROSTS_CASHIER cannot run direct DML on QUEEN_ADMIN tables
+SQL> -- 	      (ORA-00942/ORA-01031) and cannot switch the bypass, but can
+SQL> -- 	      read a granted view. Run after 07_security_roles.sql and
+SQL> -- 	      after the cashier has changed the expired password.
+SQL> -- Run as	    : SQL*Plus; the script connects as ROSTS_CASHIER
+SQL> -- =====================================================================
+SQL> SET ECHO ON
+SQL> SET SERVEROUTPUT ON
+SQL> ACCEPT cashier_pw CHAR PROMPT 'ROSTS_CASHIER password: ' HIDE
+ROSTS_CASHIER password: 
+SQL> CONNECT rosts_cashier/"&cashier_pw"@localhost:1521/C_29354_QUEEN_RESTAURANT_DB
+Connected.
+SQL> -- CONNECT resets SERVEROUTPUT, so set it again
+SQL> SET SERVEROUTPUT ON
+SQL> 
+SQL> SELECT SYS_CONTEXT('USERENV','SESSION_USER') AS who FROM dual;
+
+WHO                                                                             
+--------------------------------------------------------------------------------
+ROSTS_CASHIER                                                                   
+
+SQL> SELECT COUNT(*) AS readable_rows FROM queen_admin.vw_daily_sales;
+
+READABLE_ROWS                                                                   
+-------------                                                                   
+            6                                                                   
+
+SQL> 
+SQL> DECLARE
+  2  	 PROCEDURE expect_blocked (p_label IN VARCHAR2, p_sql IN VARCHAR2) IS
+  3  	 BEGIN
+  4  	     EXECUTE IMMEDIATE p_sql;
+  5  	     DBMS_OUTPUT.PUT_LINE('FAIL ' || p_label || ': allowed');
+  6  	     ROLLBACK;
+  7  	 EXCEPTION WHEN OTHERS THEN
+  8  	     DBMS_OUTPUT.PUT_LINE(CASE WHEN SQLCODE IN (-942,-1031,-6550,-904) THEN 'PASS ' ELSE 'FAIL ' END
+  9  				  || p_label || ': ' || SQLERRM);
+ 10  	 END;
+ 11  BEGIN
+ 12  	 expect_blocked('INSERT orders',    q'[INSERT INTO queen_admin.orders (order_no, outlet_code, ordered_at) VALUES ('T6-SEC','X',SYSTIMESTAMP)]');
+ 13  	 expect_blocked('UPDATE menu_item', 'UPDATE queen_admin.menu_item SET unit_price = 0');
+ 14  	 expect_blocked('DELETE payment',   'DELETE FROM queen_admin.payment');
+ 15  	 expect_blocked('enable bypass',    q'[BEGIN queen_admin.pkg_dml_guard.enable_bulk_load('hack'); END;]');
+ 16  	 expect_blocked('read HOLIDAYS',    'SELECT COUNT(*) FROM queen_admin.holidays');
+ 17  END;
+ 18  /
+PASS INSERT orders: ORA-00942: table or view does not exist                     
+PASS UPDATE menu_item: ORA-00942: table or view does not exist                  
+PASS DELETE payment: ORA-00942: table or view does not exist                    
+PASS enable bypass: ORA-06550: line 1, column 7:
+PLS-00201: identifier          
+'QUEEN_ADMIN.PKG_DML_GUARD' must be declared                                    
+PASS read HOLIDAYS: ORA-00942: table or view does not exist                     
+
+PL/SQL procedure successfully completed.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> SELECT * FROM session_privs ORDER BY 1;
+
+PRIVILEGE                                                                       
+----------------------------------------                                        
+CREATE SESSION                                                                  
+
+SQL> SELECT * FROM session_roles;
+
+ROLE                                                                            
+--------------------------------------------------------------------------------
+ROSTS_CLERK                                                                     
+
+SQL> SPOOL OFF

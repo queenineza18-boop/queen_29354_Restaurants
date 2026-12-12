@@ -1,0 +1,144 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/10_validation.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:32 SAT
+
+
+Session altered.
+
+
+PDB                            USER
+------------------------------ --------------------------------------------------------------------------------------------------------------------------------
+SYSTIMESTAMP
+---------------------------------------------------------------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN
+12-DEC-26 05.32.09.197000 PM +02:00
+
+
+
+WHAT        STAGING     LOADED
+-------- ---------- ----------
+receipts        550        550
+lines           638        638
+products         96         96
+payments        550        550
+
+
+LINES_WITHOUT_ORDER ORDERS_WITHOUT_LINES ORDERS_WITHOUT_PAYMENT ITEMS_WITHOUT_CATEGORY
+------------------- -------------------- ---------------------- ----------------------
+                  0                    0                      0                      0
+
+
+  RECEIPTS GROSS_TAKINGS ZERO_VALUE_RECEIPTS FIRST_SALE
+---------- ------------- ------------------- ---------------------------------------------------------------------------
+LAST_SALE
+---------------------------------------------------------------------------
+       550      13542000                  16 02-JAN-25 07.01.05.000000 AM
+07-JAN-25 10.38.58.000000 PM
+
+
+
+METHOD_COD   PAYMENTS     AMOUNT
+---------- ---------- ----------
+BCA               433   10843000
+CASH              117    2699000
+
+
+SALE_DAY    RECEIPTS ITEMS_SOLD TOTAL_AMOUNT
+--------- ---------- ---------- ------------
+02-JAN-25         82         94      2007000
+03-JAN-25        101        122      2591000
+04-JAN-25         99        115      2473000
+05-JAN-25         90        106      2114000
+06-JAN-25         82         90      1885000
+07-JAN-25         96        111      2472000
+
+6 rows selected.
+
+
+ORDERS_WHERE_PAID_DIFFERS
+-------------------------
+                        0
+
+
+  ORDER_ID ORDER_NO                       ORDERED_AT                                                                  STATUS
+---------- ------------------------------ --------------------------------------------------------------------------- ----------
+OUTLET_NAME
+--------------------------------------------------------------------------------
+STAFF_NAME                                                                          LINE_NO CATEGORY_NAME
+-------------------------------------------------------------------------------- ---------- ------------------------------------------------------------
+ITEM_NAME
+----------------------------------------------------------------------------------------------------
+VARIANT                                                        QUANTITY UNIT_PRICE LINE_TOTAL L
+------------------------------------------------------------ ---------- ---------- ---------- -
+        43 SHOP001JAN2500043              02-JAN-25 02.31.38.000000 PM                                                CLOSED
+Outlet SHOP001
+                                                                                          1 Add on
+Extra Shot
+Arabica                                                               1       7000       7000 N
+
+       155 SHOP001JAN2500155              03-JAN-25 05.57.16.000000 PM                                                CLOSED
+Outlet SHOP001
+                                                                                          2 Add on
+Extra Shot
+Houseblend                                                            1       6000       6000 N
+
+       245 SHOP001JAN2500245              04-JAN-25 04.52.43.000000 PM                                                CLOSED
+Outlet SHOP001
+                                                                                          1 Add on
+Extra Shot
+Arabica                                                               1       7000       7000 N
+
+       269 SHOP001JAN2500269              04-JAN-25 08.33.34.000000 PM                                                CLOSED
+Outlet SHOP001
+                                                                                          1 Add on
+Extra Shot
+Houseblend                                                            1       6000       6000 N
+
+       292 SHOP001JAN2500292              05-JAN-25 08.56.27.000000 AM                                                CLOSED
+Outlet SHOP001
+                                                                                          1 Add on
+Extra Shot
+Arabica                                                               1       7000       7000 N
+
+       330 SHOP001JAN2500330              05-JAN-25 03.08.11.000000 PM                                                CLOSED
+Outlet SHOP001
+                                                                                          1 Add on
+Extra Shot
+Arabica                                                               1       7000       7000 N
+
+       362 SHOP001JAN2500362              05-JAN-25 08.58.23.000000 PM                                                CLOSED
+Outlet SHOP001
+                                                                                          1 Add on
+Extra Shot
+Arabica                                                               1       7000       7000 N
+
+       412 SHOP001JAN2500412              06-JAN-25 03.23.59.000000 PM                                                CLOSED
+Outlet SHOP001
+                                                                                          1 Add on
+Extra Shot
+Arabica                                                               1       7000       7000 N
+
+       448 SHOP001JAN2500448              06-JAN-25 10.26.39.000000 PM                                                CLOSED
+Outlet SHOP001
+                                                                                          2 Add on
+Extra Shot
+Houseblend                                                            1       6000       6000 N
+
+       472 SHOP001JAN2500472              07-JAN-25 09.32.04.000000 AM                                                CLOSED
+Outlet SHOP001
+                                                                                          1 Add on
+Extra Shot
+Houseblend                                                            1       6000       6000 N
+
+
+10 rows selected.
+
+
+STATUS   VALIDATED     CONSTRAINTS
+-------- ------------- -----------
+ENABLED  VALIDATED             167
+ENABLED  NOT VALIDATED           2
+

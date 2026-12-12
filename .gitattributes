@@ -1,0 +1,2 @@
+# Keep raw data byte-for-byte as downloaded (LF endings)
+data/raw/*.csv -text

@@ -1,0 +1,18 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase6/05_test_sql_injection.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:33 SAT
+
+
+Session altered.
+
+UNSAFE SQL: SELECT COUNT(*) FROM menu_item WHERE item_name = 'x' OR '1'='1'
+Input: x' OR '1'='1 | table rows: 96
+UNSAFE returned 96  (injection WORKED - vulnerable)
+PASS SAFE returned 0 (input treated as plain text)
+PASS injected column rejected: ORA-44003: invalid SQL name
+
+PL/SQL procedure successfully completed.
+

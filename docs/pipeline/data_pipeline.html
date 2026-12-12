@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ROSTS data pipeline</title>
+<style>
+  body{margin:0;background:#fff;font-family:"Segoe UI",Arial,sans-serif;color:#1f2a44}
+  .wrap{width:1800px;padding:36px 44px 30px}
+  h1{margin:0;font-size:34px} .sub{color:#5a6272;font-size:17px;margin:6px 0 26px}
+  .row{display:flex;align-items:stretch;gap:0}
+  .st{flex:1;border:2px solid #1f2a44;border-radius:12px;padding:14px 16px;background:#f6f8fc;position:relative}
+  .st h2{margin:0 0 4px;font-size:21px} .ph{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:#c74b2b;border-radius:10px;padding:2px 9px;margin-bottom:8px}
+  .num{position:absolute;top:-16px;left:-14px;width:34px;height:34px;border-radius:50%;background:#1f2a44;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+  ul{margin:0;padding-left:18px;font-size:15px;line-height:1.4} code{font-family:Consolas,monospace;font-size:13.5px;background:#e8ecf4;padding:0 3px;border-radius:3px}
+  .ar{width:44px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#c74b2b;font-weight:700}
+  .turn{height:44px;display:flex;justify-content:flex-end;padding-right:12%;font-size:34px;color:#c74b2b;font-weight:700}
+  .db{background:#eef4ec;border-color:#2f6b3a} .out{background:#fdf1ec}
+  .foot{margin-top:22px;font-size:14px;color:#5a6272;display:flex;justify-content:space-between}
+</style></head><body><div class="wrap">
+<h1>ROSTS — Data pipeline: from raw POS receipts to the owner's decisions</h1>
+<div class="sub">Queen Ineza · 29354 · Group C · PDB <b>C_29354_QUEEN_RESTAURANT_DB</b> · schema QUEEN_ADMIN</div>
+
+<div class="row">
+ <div class="st"><div class="num">1</div><h2>Data source</h2><span class="ph">Phase 0, II</span><ul>
+  <li>Mendeley <i>Anonymous Transactional Dataset</i> v2 (Engel et al., 2026)</li>
+  <li>doi.org/10.17632/kcgf45y24m.2 · CC BY 4.0 · no personal data</li>
+  <li><code>data/raw/</code>: 6 daily receipt files + product catalogue = 550 receipts, 96 products, 70 KB</li></ul></div>
+ <div class="ar">➜</div>
+ <div class="st"><div class="num">2</div><h2>Quality check &amp; design</h2><span class="ph">Phase II</span><ul>
+  <li>Issues counted in <code>dataset_card.md</code>: several items in one cell, 16 zero-value loyalty receipts</li>
+  <li>UNF → 1NF → 2NF → 3NF</li>
+  <li>ERD + data dictionary: 15 tables</li></ul></div>
+ <div class="ar">➜</div>
+ <div class="st db"><div class="num">3</div><h2>Database</h2><span class="ph">Phase III</span><ul>
+  <li>PDB <code>C_29354_QUEEN_RESTAURANT_DB</code> (Oracle 21c XE, ARCHIVELOG)</li>
+  <li>Admin user <code>QUEEN_ADMIN</code> (DBA)</li>
+  <li>Tablespaces DATA 100M, IDX 50M, TEMP 50M (autoextend)</li></ul></div>
+ <div class="ar">➜</div>
+ <div class="st db"><div class="num">4</div><h2>Cleaning &amp; loading</h2><span class="ph">Phase IV</span><ul>
+  <li>External tables read the CSVs → staging (text)</li>
+  <li>Split items into lines, match catalogue, convert types</li>
+  <li>Load in one transaction: 550 orders, 638 lines, 550 payments; totals = 13,542,000 IDR</li></ul></div>
+</div>
+<div class="turn">⬇</div>
+<div class="row" style="flex-direction:row-reverse">
+ <div class="st db"><div class="num">5</div><h2>Business logic</h2><span class="ph">Phase V</span><ul>
+  <li>Procedures: create order, add line, record payment, recalc totals</li>
+  <li>4 functions · package <code>PKG_RESTAURANT_ORDERS</code></li>
+  <li>BULK COLLECT cursor · window functions (RANK, running totals)</li></ul></div>
+ <div class="ar">⬅</div>
+ <div class="st db"><div class="num">6</div><h2>Rules, security &amp; auditing</h2><span class="ph">Phase VI</span><ul>
+  <li>Triggers deny INSERT/UPDATE/DELETE on weekdays (ORA-20501) and holidays (ORA-20502)</li>
+  <li>Every attempt → <code>DML_ATTEMPT_LOG</code> (autonomous transaction)</li>
+  <li>Role <code>ROSTS_CLERK</code>, bind variables vs SQL injection</li></ul></div>
+ <div class="ar">⬅</div>
+ <div class="st"><div class="num">7</div><h2>Innovation</h2><span class="ph">Phase VII</span><ul>
+  <li>Streamlit web app, python-oracledb (thin) → live PDB</li>
+  <li><b>Reads</b> the views <code>vw_daily_sales</code>, <code>vw_menu_sales</code>, the audit log</li>
+  <li><b>Calls</b> the PL/SQL procedures to record orders</li></ul></div>
+ <div class="ar">⬅</div>
+ <div class="st out"><div class="num">8</div><h2>Final results</h2><span class="ph">Phase VII</span><ul>
+  <li>Dashboard: daily takings, top products, busiest hours</li>
+  <li>Cashier: bills computed by the database</li>
+  <li>Security alerts: denied changes per user per day</li>
+  <li>→ decisions on stock, staffing and prices</li></ul></div>
+</div>
+<div class="foot"><span>Raw files → staging → 3NF tables → PL/SQL rules → app → decisions</span><span>docs/pipeline/data_pipeline.png</span></div>
+</div></body></html>

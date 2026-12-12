@@ -1,0 +1,8 @@
+T1.1 Order created successfully. Order ID: 9900001 | status=OPEN total=0
+T1.2 order_no=[T5-9900002] status=OPEN loyalty=Y
+T1.3 ORA-20005: Loyalty value must be Y or N.
+T1.4 ORA-20006: Duplicate order ID or order number.
+T1.5 ORA-20002: Order number is required.
+
+PL/SQL procedure successfully completed.
+

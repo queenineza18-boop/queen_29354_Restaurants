@@ -1,0 +1,13 @@
+Expected failure: ORA-20025: Payment of 99999999 exceeds the balance of 0.
+ORDERS	   before=550 after=550
+ORDER_LINE before=638 after=638
+PAYMENT    before=550 after=550
+ROLLBACK TEST PASSED: data unchanged.
+
+PL/SQL procedure successfully completed.
+
+
+LEFTOVER_TEST_ORDERS
+--------------------
+		   0
+

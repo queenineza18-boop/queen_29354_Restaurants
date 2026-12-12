@@ -1,0 +1,46 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase6/03_test_holiday_denied.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:33 SAT
+
+
+Session altered.
+
+
+JAN_02_2027
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+DEC_26_2026
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+HOLIDAY: 02-JAN-2027 is Day after New Year's Day (public holiday in the upcoming month JAN-2027)
+ALLOWED
+
+
+
+PL/SQL procedure successfully completed.
+
+PASS ORA-20502: INSERT on ORDERS denied for QUEEN_ADMIN. HOLIDAY: 02-JAN-2027 is Day after New Year's Day (public holiday in the upcoming month JAN-2027).
+Changes are allowed only on weekends that are not public holidays of the upcoming month.
+ORA-06512: at "QUEEN_ADMIN.PKG_DML_GUARD", line 85
+ORA-06512: at
+"QUEEN_ADMIN.TRG_ORDERS_DML_GUARD", line 3
+ORA-04088: error during execution of trigger 'QUEEN_ADMIN.TRG_ORDERS_DML_GUARD'
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+DB_USER        RULE_DATE TABLE_NAME                     OPERATION  RESULT
+-------------- --------- ------------------------------ ---------- ----------
+MESSAGE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+QUEEN_ADMIN    02-JAN-27 ORDERS                         INSERT     DENIED
+HOLIDAY: 02-JAN-2027 is Day after New Year's Day (public holiday in the upcoming month JAN-2027)
+
+
+
+PL/SQL procedure successfully completed.
+

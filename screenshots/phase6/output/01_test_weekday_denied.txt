@@ -1,0 +1,98 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase6/01_test_weekday_denied.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:33 SAT
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+PASS ORDERS insert: ORA-20501: INSERT on ORDERS denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends
+that are not public holidays of the upcoming month.
+PASS ORDERS update: ORA-20501: UPDATE on ORDERS denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends
+that are not public holidays of the upcoming month.
+PASS ORDERS delete: ORA-20501: DELETE on ORDERS denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends
+that are not public holidays of the upcoming month.
+PASS ORDER_LINE insert: ORA-20501: INSERT on ORDER_LINE denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on
+weekends that are not public holidays of the upcoming month.
+PASS ORDER_LINE update: ORA-20501: UPDATE on ORDER_LINE denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on
+weekends that are not public holidays of the upcoming month.
+PASS ORDER_LINE delete: ORA-20501: DELETE on ORDER_LINE denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on
+weekends that are not public holidays of the upcoming month.
+PASS PAYMENT insert: ORA-20501: INSERT on PAYMENT denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends
+that are not public holidays of the upcoming month.
+PASS PAYMENT update: ORA-20501: UPDATE on PAYMENT denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends
+that are not public holidays of the upcoming month.
+PASS PAYMENT delete: ORA-20501: DELETE on PAYMENT denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on weekends
+that are not public holidays of the upcoming month.
+PASS MENU_ITEM insert: ORA-20501: INSERT on MENU_ITEM denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on
+weekends that are not public holidays of the upcoming month.
+PASS MENU_ITEM update: ORA-20501: UPDATE on MENU_ITEM denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on
+weekends that are not public holidays of the upcoming month.
+PASS MENU_ITEM delete: ORA-20501: DELETE on MENU_ITEM denied for QUEEN_ADMIN. WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri). Changes are allowed only on
+weekends that are not public holidays of the upcoming month.
+PASS 12 DENIED rows logged (autonomous transaction)
+RESULT: 13 passed, 0 failed
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+DB_USER        TABLE_NAME                     OPERATION  RESULT
+-------------- ------------------------------ ---------- ----------
+MESSAGE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+QUEEN_ADMIN    MENU_ITEM                      DELETE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    MENU_ITEM                      UPDATE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    MENU_ITEM                      INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    PAYMENT                        DELETE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    PAYMENT                        UPDATE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    PAYMENT                        INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    ORDER_LINE                     DELETE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    ORDER_LINE                     UPDATE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    ORDER_LINE                     INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    ORDERS                         DELETE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    ORDERS                         UPDATE     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+QUEEN_ADMIN    ORDERS                         INSERT     DENIED
+WEEKDAY: WED 16-DEC-2026 is a weekday (Mon-Fri)
+
+
+12 rows selected.
+
+
+PL/SQL procedure successfully completed.
+

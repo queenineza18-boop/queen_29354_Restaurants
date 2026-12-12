@@ -1,0 +1,20 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase5/06_test_rollback.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:33 SAT
+
+Expected failure: ORA-20025: Payment of 99999999 exceeds the balance of 0.
+ORDERS     before=550 after=550
+ORDER_LINE before=638 after=638
+PAYMENT    before=550 after=550
+ROLLBACK TEST PASSED: data unchanged.
+
+PL/SQL procedure successfully completed.
+
+
+LEFTOVER_TEST_ORDERS
+--------------------
+                   0
+

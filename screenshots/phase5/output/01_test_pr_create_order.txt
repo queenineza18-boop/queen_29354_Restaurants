@@ -1,0 +1,15 @@
+﻿C:\Users\arois\Qn\repo> sqlplus queen_admin@localhost:1521/c_29354_queen_restaurant_db
+SQL> @tests/phase5/01_test_pr_create_order.sql
+
+PDB                            DB_USER        RUN_AT
+------------------------------ -------------- ----------------------
+C_29354_QUEEN_RESTAURANT_DB    QUEEN_ADMIN    2026-12-12 17:32 SAT
+
+T1.1 Order created successfully. Order ID: 9900001 | status=OPEN total=0
+T1.2 order_no=[T5-9900002] status=OPEN loyalty=Y
+T1.3 ORA-20005: Loyalty value must be Y or N.
+T1.4 ORA-20006: Duplicate order ID or order number.
+T1.5 ORA-20002: Order number is required.
+
+PL/SQL procedure successfully completed.
+

@@ -1,0 +1,43 @@
+﻿C:\Users\arois\Qn\repo> type trace\tx1_order_tkprof.txt   (OVERALL TOTALS)
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       10      0.02       0.03          7        266          0           0
+Execute     11      0.02       0.01          5         97         34           9
+Fetch        2      0.00       0.00          0          0          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       23      0.04       0.04         12        363         34          10
+
+Misses in library cache during parse: 4
+Misses in library cache during execute: 1
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                      11        0.00          0.00
+  SQL*Net message from client                    11        0.00          0.00
+  PGA memory operation                            1        0.00          0.00
+  log file sync                                   2        0.00          0.00
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse      106      0.04       0.04          0        147          4           0
+Execute    581      0.22       0.22          2         84         95          12
+Fetch     1050      0.01       0.01          9       2314          0         769
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total     1737      0.28       0.29         11       2545         99         781
+
+Misses in library cache during parse: 43
+Misses in library cache during execute: 38
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  db file sequential read                        11        0.00          0.00
+  PGA memory operation                           11        0.00          0.00
+  Disk file operations I/O                        2        0.00          0.00
+
