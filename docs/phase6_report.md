@@ -215,7 +215,19 @@ Every test ends in ROLLBACK. Run them all with `@tests/phase6/00_run_all_tests.s
 
 ## 8. Feedback: What worked well in this phase, what was difficult, and what would you improve if you had more time?
 
-*(To be written by Queen.)*
+During Phases V and VI, I gained practical experience in developing and securing my Restaurant Order and Sales Tracking System. However, I also faced several challenges throughout the development process.
+
+In Phase V, one of my biggest challenges was understanding and implementing PL/SQL procedures, functions, and packages. I sometimes experienced compilation errors and difficulties connecting the business logic to my existing database tables. Working with explicit cursors, BULK COLLECT, and window functions was also challenging because I needed to understand how they work and how they apply to restaurant operations.
+
+Another challenge was testing procedures, handling exceptions, and managing transactions correctly. I had to repeat some tests, identify errors, and make corrections to ensure that the database behaved as expected.
+
+In Phase VI, I also faced challenges understanding how to enforce business rules using triggers, implement auditing, and apply database security. Ensuring that denied operations were recorded correctly in the audit log and understanding SQL Trace and TKPROF required additional practice and testing.
+
+I addressed these challenges by practising SQL commands, reviewing my code, correcting errors, and testing my database objects step by step.
+
+Overall, these phases helped me improve my practical knowledge of Oracle PL/SQL, database development, security, and performance monitoring. I learned that building a database system requires patience, careful testing, and a good understanding of how different database components work together.
+
+For future improvement, I would like to strengthen my PL/SQL skills, improve the security of my system, and develop a more interactive user interface for restaurant management.
 
 ## Limitations
 

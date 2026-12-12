@@ -72,10 +72,12 @@ Full description and quality counts: [data/dataset_card.md](data/dataset_card.md
 - Diagram (PDF): [docs/business_process/business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf)  |  Editable source: [business_process_diagram.drawio](docs/business_process/business_process_diagram.drawio)
 - Explanation: [docs/business_process/](docs/business_process/)
 
+![Business process diagram](docs/business_process/business_process_diagram.png)
+
 ## 5. Database design (Phase II and IV)
 
 - Normalisation UNF → 3NF: [docs/design/normalization.md](docs/design/normalization.md)
-- ERD (physical): [docs/design/erd.png](docs/design/erd.png) — logical ERD: [docs/design/erd_logical.png](docs/design/erd_logical.png)
+- ERD (physical): [docs/design/erd.png](docs/design/erd.png) — logical ERD: [docs/design/erd_logical.png](docs/design/erd_logical.png) — editable draw.io source: [docs/design/erd_physical.drawio](docs/design/erd_physical.drawio)
 - Data dictionary with types, constraints and the foreign-key decision table: [docs/design/data_dictionary.md](docs/design/data_dictionary.md)
 
 ![ERD](docs/design/erd.png)
