@@ -1,6 +1,5 @@
 # AI / editor tooling — never push
-.claude/
-CLAUDE.md
+chartgpt
 .vscode/
 .idea/
 
