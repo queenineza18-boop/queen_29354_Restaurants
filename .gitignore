@@ -1,0 +1,24 @@
+# AI / editor tooling — never push
+.claude/
+CLAUDE.md
+.vscode/
+.idea/
+
+# Local helper material (lecturer PDFs, examples, notes) stays outside the repo
+example/
+*.Phase*.pdf
+
+# Secrets / connection details (Phase VII rule: no passwords in the repo)
+.env
+*.env
+**/wallet/
+innovation/**/config.local.*
+
+# Oracle / OS junk
+*.log
+*.trc
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
