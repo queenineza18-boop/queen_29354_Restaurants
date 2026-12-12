@@ -1,7 +1,9 @@
 # Restaurant Order and Sales Tracking System (ROSTS)
 
-Queen Ineza · Student ID 29354 · Group C
-INSY 8311 Database Development with PL/SQL · Instructor: Eric Maniraguha
+Queen Ineza · Student ID 29354 
+Group C
+INSY 8311 Database Development with PL/SQL 
+Instructor: Eric Maniraguha
 
 A small restaurant's orders, bills, payments and stock, kept in one Oracle database with
 the rules written in PL/SQL, and a browser screen on top so a cashier never does the
